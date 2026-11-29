@@ -73,11 +73,16 @@
           "microphonePermission": "Allow Bio-net India to record audio notes."
         }
       ],
+      [
+        "@react-native-google-signin/google-signin"
+      ],
       "expo-font",
       "expo-sqlite",
       "expo-status-bar",
       "expo-secure-store",
-      "@react-native-google-signin/google-signin"
+      [
+        "@react-native-google-signin/google-signin"
+      ]
     ],
     "extra": {
       "eas": {

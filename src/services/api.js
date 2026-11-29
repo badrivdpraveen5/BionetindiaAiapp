@@ -1,11 +1,26 @@
-import axios from 'axios';
-import { Platform } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { mockTranslations,mockOnboarding } from '../contexts/MockContext';
-// API Configuration
-const API_BASE_URL = 'https://bionetindia.org/api'; // Replace with your actual API URL
 
-// Create axios instance
+import axios from 'axios';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as SecureStore from 'expo-secure-store';
+
+import {
+  mockTranslations,
+  mockOnboarding,
+} from '../contexts/MockContext';
+
+// ========================================
+// API CONFIGURATION
+// ========================================
+
+const API_BASE_URL = 'https://bionetindia.org/api';
+
+const GOOGLE_API_URL =
+  'https://ei4529642e.execute-api.ap-south-1.amazonaws.com/prod/api/auth/google';
+
+// ========================================
+// AXIOS INSTANCE
+// ========================================
+
 const api = axios.create({
   baseURL: API_BASE_URL,
   timeout: 30000,
@@ -14,7 +29,10 @@ const api = axios.create({
   },
 });
 
-// Request interceptor to add auth token
+// ========================================
+// AUTH TOKEN INTERCEPTOR
+// ========================================
+
 api.interceptors.request.use(
   async (config) => {
     const token = await AsyncStorage.getItem('authToken');
@@ -25,43 +43,91 @@ api.interceptors.request.use(
 
     return config;
   },
-  (error) => {
-    return Promise.reject(error);
-  }
+  (error) => Promise.reject(error)
 );
 
-// Response interceptor for error handling
+// ========================================
+// RESPONSE INTERCEPTOR
+// ========================================
+
 api.interceptors.response.use(
   (response) => response,
   async (error) => {
     if (error.response?.status === 401) {
-      // Handle unauthorized - logout user
       await AsyncStorage.removeItem('authToken');
       await AsyncStorage.removeItem('user');
+
+      await SecureStore.deleteItemAsync(
+        'bionet_session_token'
+      );
+
+      await SecureStore.deleteItemAsync(
+        'bionet_user'
+      );
     }
 
     return Promise.reject(error);
   }
 );
 
-// Authentication APIs
+// ========================================
+// SAVE AUTHENTICATION SESSION
+// ========================================
+
+const saveAuthSession = async (token, user) => {
+
+  if (!token) {
+    throw new Error('Authentication token is missing.');
+  }
+
+  if (!user) {
+    throw new Error('User details are missing.');
+  }
+
+  // Existing application storage
+  await AsyncStorage.setItem('authToken', token);
+
+  await AsyncStorage.setItem(
+    'user',
+    JSON.stringify(user)
+  );
+
+  return { token, user };
+};
+
+// ========================================
+// PHONE / PASSWORD LOGIN
+// ========================================
+
 export const login = async (emailOrPhone, password) => {
   try {
+
     const response = await api.post('/auth/login', {
       emailOrPhone,
       password,
     });
 
-    console.log('LOGIN RESPONSE =>', response.data);
+    console.log(
+      'LOGIN RESPONSE =>',
+      response.data
+    );
 
-    // Correct response structure
-    const { token, user } = response.data.data;
+    const result = response.data?.data;
 
-    await AsyncStorage.setItem('authToken', token);
-    await AsyncStorage.setItem('user', JSON.stringify(user));
+    if (!result?.token || !result?.user) {
+      throw new Error(
+        response.data?.message ||
+        'Invalid login response.'
+      );
+    }
 
-    return { token, user };
+    return await saveAuthSession(
+      result.token,
+      result.user
+    );
+
   } catch (error) {
+
     console.log(
       'LOGIN ERROR =>',
       error.response?.data || error.message
@@ -71,141 +137,89 @@ export const login = async (emailOrPhone, password) => {
   }
 };
 
-export const register = async (userData) => {
-  const response = await api.post('/auth/register', userData);
-  return response.data;
-};
+// ========================================
+// GOOGLE LOGIN API
+// ========================================
 
-
-// ==========================
-// REGISTER API
-// ==========================
-
-
-export const logout = async () => {
-  await AsyncStorage.removeItem('authToken');
-  await AsyncStorage.removeItem('user');
-};
-
-// Biodiversity APIs
-
-export const createBiodiversityEntry = async (entryData) => {
+export const loginWithGoogleApi = async (googleIdToken) => {
   try {
-    const formData = new FormData();
 
-    // ======================
-    // REQUIRED FIELDS
-    // ======================
-    formData.append(
-      "commonName",
-      entryData.commonName || "Neem"
-    );
-
-    // MUST MATCH ENUM
-    formData.append(
-      "category",
-      entryData.category || "Flora"
-    );
-
-    formData.append(
-      "gramPanchayat",
-      entryData.gramPanchayat || "Test GP"
-    );
-
-    // ======================
-    // OPTIONAL FIELDS
-    // ======================
-    formData.append(
-      "scientificName",
-      entryData.scientificName || "Azadirachta indica"
-    );
-
-    formData.append(
-      "localName",
-      entryData.localName || "Neem Tree"
-    );
-
-    formData.append(
-      "habitat",
-      entryData.habitat || "Forest"
-    );
-
-    formData.append(
-      "description",
-      entryData.description || "Test Description"
-    );
-
-    // ======================
-    // LOCATION
-    // BACKEND COMPATIBLE
-    // ======================
-
-    const latitude =
-      entryData?.location?.coordinates?.[0] || 25.6;
-
-    const longitude =
-      entryData?.location?.coordinates?.[1] || 85.1;
-
-    formData.append("location[type]", "Point");
-
-    formData.append(
-      "location[coordinates][]",
-      String(latitude)
-    );
-
-    formData.append(
-      "location[coordinates][]",
-      String(longitude)
-    );
-
-    formData.append(
-      "locationAccuracy",
-      String(entryData.locationAccuracy || 10)
-    );
-
-    // ======================
-    // PHOTOS
-    // ======================
-    if (entryData.photos?.length > 0) {
-      entryData.photos.forEach((uri, index) => {
-        formData.append("photos", {
-          uri,
-          type: "image/jpeg",
-          name: `photo_${index}.jpg`,
-        });
-      });
+    if (!googleIdToken) {
+      throw new Error('Google ID token is missing.');
     }
 
-    // ======================
-    // AUDIO
-    // ======================
-    if (entryData.audioUri) {
-      formData.append("audio", {
-        uri: entryData.audioUri,
-        type: "audio/m4a",
-        name: "audio.m4a",
-      });
-    }
+    console.log(
+      'GOOGLE LOGIN REQUEST STARTED'
+    );
 
-    console.log("🚀 SENDING DATA");
-
-    const response = await api.post(
-      "/biodiversity",
-      formData,
+    const response = await axios.post(
+      GOOGLE_API_URL,
       {
+        credential: googleIdToken,
+      },
+      {
+        timeout: 30000,
         headers: {
-          "Content-Type": "multipart/form-data",
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
         },
       }
     );
 
-    console.log("✅ SUCCESS =>", response.data);
+    console.log(
+      'GOOGLE LOGIN RESPONSE =>',
+      response.data
+    );
 
-    return response.data;
+    const result = response.data?.data;
+
+    if (
+      response.data?.success !== true ||
+      !result?.token ||
+      !result?.user
+    ) {
+      throw new Error(
+        response.data?.message ||
+        'Google authentication failed.'
+      );
+    }
+
+    const {
+      token,
+      user,
+      profileCompletionState,
+      missingRequiredFields,
+    } = result;
+
+    // Save in AsyncStorage for existing API compatibility
+    await saveAuthSession(token, user);
+
+    // Save secure backup
+    await SecureStore.setItemAsync(
+      'bionet_session_token',
+      token
+    );
+
+    await SecureStore.setItemAsync(
+      'bionet_user',
+      JSON.stringify(user)
+    );
+
+    console.log(
+      'GOOGLE LOGIN SUCCESS'
+    );
+
+    return {
+      token,
+      user,
+      profileCompletionState,
+      missingRequiredFields,
+    };
 
   } catch (error) {
+
     console.log(
-      "❌ ERROR =>",
+      'GOOGLE LOGIN ERROR =>',
       error.response?.data || error.message
     );
 
@@ -213,6 +227,184 @@ export const createBiodiversityEntry = async (entryData) => {
   }
 };
 
+// ========================================
+// REGISTER API
+// ========================================
+
+export const register = async (userData) => {
+  try {
+
+    const response = await api.post(
+      '/auth/register',
+      userData
+    );
+
+    return response.data;
+
+  } catch (error) {
+
+    console.log(
+      'REGISTER ERROR =>',
+      error.response?.data || error.message
+    );
+
+    throw error;
+  }
+};
+
+// ========================================
+// LOGOUT API
+// ========================================
+
+export const logout = async () => {
+
+  await AsyncStorage.removeItem('authToken');
+
+  await AsyncStorage.removeItem('user');
+
+  await SecureStore.deleteItemAsync(
+    'bionet_session_token'
+  );
+
+  await SecureStore.deleteItemAsync(
+    'bionet_user'
+  );
+};
+
+// ========================================
+// BIODIVERSITY CREATE API
+// ========================================
+
+export const createBiodiversityEntry = async (entryData) => {
+  try {
+
+    const formData = new FormData();
+
+    formData.append(
+      'commonName',
+      entryData.commonName || 'Neem'
+    );
+
+    formData.append(
+      'category',
+      entryData.category || 'Flora'
+    );
+
+    formData.append(
+      'gramPanchayat',
+      entryData.gramPanchayat || 'Test GP'
+    );
+
+    formData.append(
+      'scientificName',
+      entryData.scientificName || 'Azadirachta indica'
+    );
+
+    formData.append(
+      'localName',
+      entryData.localName || 'Neem Tree'
+    );
+
+    formData.append(
+      'habitat',
+      entryData.habitat || 'Forest'
+    );
+
+    formData.append(
+      'description',
+      entryData.description || 'Test Description'
+    );
+
+    // LOCATION
+    // GeoJSON coordinate order: [longitude, latitude]
+
+    const longitude =
+      entryData?.location?.coordinates?.[0] ?? 85.1;
+
+    const latitude =
+      entryData?.location?.coordinates?.[1] ?? 25.6;
+
+    formData.append(
+      'location[type]',
+      'Point'
+    );
+
+    formData.append(
+      'location[coordinates][]',
+      String(longitude)
+    );
+
+    formData.append(
+      'location[coordinates][]',
+      String(latitude)
+    );
+
+    formData.append(
+      'locationAccuracy',
+      String(entryData.locationAccuracy || 10)
+    );
+
+    // PHOTOS
+
+    if (entryData.photos?.length > 0) {
+
+      entryData.photos.forEach((uri, index) => {
+
+        formData.append('photos', {
+          uri,
+          type: 'image/jpeg',
+          name: `photo_${index}.jpg`,
+        });
+
+      });
+    }
+
+    // AUDIO
+
+    if (entryData.audioUri) {
+
+      formData.append('audio', {
+        uri: entryData.audioUri,
+        type: 'audio/m4a',
+        name: 'audio.m4a',
+      });
+    }
+
+    console.log(
+      'SENDING BIODIVERSITY DATA'
+    );
+
+    const response = await api.post(
+      '/biodiversity',
+      formData,
+      {
+        headers: {
+          'Content-Type': 'multipart/form-data',
+        },
+      }
+    );
+
+    console.log(
+      'BIODIVERSITY SUCCESS =>',
+      response.data
+    );
+
+    return response.data;
+
+  } catch (error) {
+
+    console.log(
+      'BIODIVERSITY ERROR =>',
+      error.response?.data || error.message
+    );
+
+    throw error;
+  }
+};
+
+// ========================================
+// GET BIODIVERSITY ENTRIES
+// ========================================
 
 export const getBiodiversityEntries = async (filters) => {
   try {
@@ -225,17 +417,16 @@ export const getBiodiversityEntries = async (filters) => {
     );
 
     console.log(
-      "BIODIVERSITY API RESPONSE =>",
+      'BIODIVERSITY RESPONSE =>',
       response.data
     );
 
-    // RETURN ARRAY ONLY
-    return response.data.data || [];
+    return response.data?.data || [];
 
   } catch (error) {
 
     console.log(
-      "BIODIVERSITY API ERROR =>",
+      'GET BIODIVERSITY ERROR =>',
       error.response?.data || error.message
     );
 
@@ -243,85 +434,91 @@ export const getBiodiversityEntries = async (filters) => {
   }
 };
 
+// ========================================
+// GET SINGLE BIODIVERSITY ENTRY
+// ========================================
+
 export const getBiodiversityEntry = async (id) => {
-  const response = await api.get(`/biodiversity/${id}`);
+
+  const response = await api.get(
+    `/biodiversity/${id}`
+  );
+
   return response.data;
 };
+
+// ========================================
+// UPDATE BIODIVERSITY ENTRY
+// ========================================
 
 export const updateBiodiversityEntry = async (id, data) => {
-  const response = await api.put(`/biodiversity/${id}`, data);
+
+  const response = await api.put(
+    `/biodiversity/${id}`,
+    data
+  );
+
   return response.data;
 };
+
+// ========================================
+// DELETE BIODIVERSITY ENTRY
+// ========================================
 
 export const deleteBiodiversityEntry = async (id) => {
-  const response = await api.delete(`/biodiversity/${id}`);
+
+  const response = await api.delete(
+    `/biodiversity/${id}`
+  );
+
   return response.data;
 };
 
+// ========================================
+// DASHBOARD STATS API
+// ========================================
 
 export const getStats = async (userId) => {
   try {
 
-    console.log("📡 FETCHING STATS");
+    console.log(
+      'FETCHING DASHBOARD STATS'
+    );
 
-    // OVERVIEW API
     const statsResponse = await api.get(
       '/stats/overview'
     );
 
-    // BIODIVERSITY LIST API
     const biodiversityResponse = await api.get(
       '/biodiversity'
     );
 
     const statsData =
-      statsResponse.data.data;
+      statsResponse.data?.data || {};
 
     const biodiversityEntries =
-      biodiversityResponse.data.data || [];
-
-    console.log(
-      "BIODIVERSITY ENTRIES =>",
-      biodiversityEntries
-    );
-
-    // =========================
-    // TOTAL ENTRIES
-    // =========================
+      biodiversityResponse.data?.data || [];
 
     const totalEntries =
       statsData.totalBiodiversity || 0;
 
-    // =========================
-    // MY ENTRIES
-    // =========================
-
     const myEntries =
       biodiversityEntries.filter(
-        item =>
-          item.observedBy?._id === userId
+        (item) =>
+          item.observedBy?._id === userId ||
+          item.observedBy === userId
       ).length;
-
-    // =========================
-    // APPROVED
-    // =========================
 
     const approved =
       biodiversityEntries.filter(
-        item =>
-          item.validationStatus ===
-          'Approved'
+        (item) =>
+          item.validationStatus === 'Approved'
       ).length;
-
-    // =========================
-    // PENDING
-    // =========================
 
     const pending =
       biodiversityEntries.filter(
-        item =>
-          item.validationStatus ===
-          'Pending'
+        (item) =>
+          item.validationStatus === 'Pending'
       ).length;
 
     return {
@@ -334,7 +531,7 @@ export const getStats = async (userId) => {
   } catch (error) {
 
     console.log(
-      "❌ STATS API ERROR =>",
+      'STATS ERROR =>',
       error.response?.data || error.message
     );
 
@@ -347,79 +544,134 @@ export const getStats = async (userId) => {
   }
 };
 
-// Traditional Knowledge APIs
+// ========================================
+// TRADITIONAL KNOWLEDGE APIs
+// ========================================
+
 export const createTraditionalKnowledge = async (data) => {
-  const response = await api.post('/traditional-knowledge', data);
+
+  const response = await api.post(
+    '/traditional-knowledge',
+    data
+  );
+
   return response.data;
 };
 
 export const getTraditionalKnowledge = async (filters) => {
-  const response = await api.get('/traditional-knowledge', {
-    params: filters,
-  });
+
+  const response = await api.get(
+    '/traditional-knowledge',
+    {
+      params: filters,
+    }
+  );
 
   return response.data;
 };
 
-// Agro-Biodiversity APIs
+// ========================================
+// AGRO-BIODIVERSITY APIs
+// ========================================
+
 export const createAgroBiodiversity = async (data) => {
-  const response = await api.post('/agro-biodiversity', data);
+
+  const response = await api.post(
+    '/agro-biodiversity',
+    data
+  );
+
   return response.data;
 };
 
 export const getAgroBiodiversity = async (filters) => {
-  const response = await api.get('/agro-biodiversity', {
-    params: filters,
-  });
+
+  const response = await api.get(
+    '/agro-biodiversity',
+    {
+      params: filters,
+    }
+  );
 
   return response.data;
 };
 
-// Validation APIs
+// ========================================
+// VALIDATION APIs
+// ========================================
+
 export const getPendingValidations = async () => {
-  const response = await api.get('/validation/pending');
-  return response.data;
-};
 
-export const validateEntry = async (entryId, status, comments) => {
-  const response = await api.post(`/validation/${entryId}`, {
-    status,
-    comments,
-  });
+  const response = await api.get(
+    '/validation/pending'
+  );
 
   return response.data;
 };
 
-// Sync API for offline entries
+export const validateEntry = async (
+  entryId,
+  status,
+  comments
+) => {
+
+  const response = await api.post(
+    `/validation/${entryId}`,
+    {
+      status,
+      comments,
+    }
+  );
+
+  return response.data;
+};
+
+// ========================================
+// OFFLINE SYNC API
+// ========================================
+
 export const syncOfflineEntries = async (entries) => {
-  const response = await api.post('/sync/entries', {
-    entries,
-  });
+
+  const response = await api.post(
+    '/sync/entries',
+    {
+      entries,
+    }
+  );
 
   return response.data;
 };
+
+// ========================================
+// ONBOARDING API
+// ========================================
 
 export const getOnboarding = async (language = 'en') => {
   try {
-    const response = await api.get('/onboarding', {
-      params: {
-        language,
-      },
-    });
+
+    const response = await api.get(
+      '/onboarding',
+      {
+        params: {
+          language,
+        },
+      }
+    );
 
     console.log(
-      'ONBOARDING API RESPONSE =>',
+      'ONBOARDING RESPONSE =>',
       response.data
     );
 
     return response.data?.data || [];
+
   } catch (error) {
+
     console.log(
-      'ONBOARDING API ERROR =>',
+      'ONBOARDING ERROR =>',
       error.response?.data || error.message
     );
 
-    // Temporary fallback
     return (
       mockOnboarding?.[language] ||
       mockOnboarding?.en ||
@@ -428,42 +680,64 @@ export const getOnboarding = async (language = 'en') => {
   }
 };
 
+// ========================================
+// TRANSLATIONS API
+// ========================================
+
 export const getTranslations = async (language = 'en') => {
   try {
-    const response = await api.get('/translations', {
-      params: {
-        language,
-      },
-    });
+
+    const response = await api.get(
+      '/translations',
+      {
+        params: {
+          language,
+        },
+      }
+    );
 
     console.log(
-      'TRANSLATIONS API RESPONSE =>',
+      'TRANSLATIONS RESPONSE =>',
       response.data
     );
 
     const data = response.data?.data;
 
-    if (data && typeof data === 'object' && !Array.isArray(data)) {
+    if (
+      data &&
+      typeof data === 'object' &&
+      !Array.isArray(data)
+    ) {
       return data;
     }
 
-    console.log('INVALID TRANSLATIONS DATA, USING MOCK');
-
-    return mockTranslations?.[language] || mockTranslations?.en || {};
-  } catch (error) {
     console.log(
-      'TRANSLATIONS API ERROR =>',
+      'INVALID TRANSLATIONS, USING MOCK'
+    );
+
+    return (
+      mockTranslations?.[language] ||
+      mockTranslations?.en ||
+      {}
+    );
+
+  } catch (error) {
+
+    console.log(
+      'TRANSLATIONS ERROR =>',
       error.response?.data || error.message
     );
 
-    console.log(
-      'USING MOCK TRANSLATIONS FOR =>',
-      language
+    return (
+      mockTranslations?.[language] ||
+      mockTranslations?.en ||
+      {}
     );
-
-    return mockTranslations?.[language] || mockTranslations?.en || {};
   }
 };
 
-// Export default instance
+// ========================================
+// EXPORT AXIOS INSTANCE
+// ========================================
+
 export default api;
