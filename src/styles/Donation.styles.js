@@ -1,4 +1,4 @@
-import { StyleSheet } from 'react-native';
+import { StyleSheet,Platform } from 'react-native';
 const styles = StyleSheet.create({
 
   container: {
@@ -9,6 +9,7 @@ const styles = StyleSheet.create({
   contentContainer: {
     padding: 16,
     paddingBottom: 30,
+
   },
 
   topSection: {
@@ -16,7 +17,6 @@ const styles = StyleSheet.create({
     borderRadius: 18,
     padding: 18,
     marginBottom: 16,
-
     flexDirection: 'row',
     alignItems: 'center',
 
@@ -66,6 +66,7 @@ const styles = StyleSheet.create({
   },
 
   card: {
+    
     backgroundColor: '#FFFFFF',
     borderRadius: 18,
     padding: 18,
@@ -86,6 +87,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     marginBottom: 22,
+    
   },
 
   iconCircle: {

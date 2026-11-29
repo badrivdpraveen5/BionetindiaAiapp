@@ -1,20 +1,22 @@
-import { StyleSheet, Platform } from 'react-native';
+
+import { StyleSheet } from 'react-native';
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f3f4f6', // softer neutral background
+    backgroundColor: '#f3f4f6',
   },
 
   header: {
     backgroundColor: '#10b981',
     padding: 26,
-    paddingTop: Platform.OS === 'ios' ? 64 : 26,
+    paddingTop: 26, // Removed extra iOS top padding
     shadowColor: '#000',
     shadowOpacity: 0.15,
     shadowRadius: 6,
     elevation: 4,
   },
+
   title: {
     fontSize: 30,
     fontWeight: '800',
@@ -22,11 +24,13 @@ const styles = StyleSheet.create({
     marginBottom: 6,
     letterSpacing: 0.5,
   },
+
   subtitle: {
     fontSize: 15,
     color: '#d1fae5',
     marginBottom: 14,
   },
+
   welcomeText: {
     fontSize: 16,
     color: '#ffffff',
@@ -39,6 +43,7 @@ const styles = StyleSheet.create({
     paddingTop: 18,
     gap: 14,
   },
+
   statCard: {
     flex: 1,
     padding: 22,
@@ -50,16 +55,19 @@ const styles = StyleSheet.create({
     shadowRadius: 6,
     elevation: 4,
   },
+
   statCardBlue: { backgroundColor: '#3b82f6' },
   statCardGreen: { backgroundColor: '#10b981' },
   statCardEmerald: { backgroundColor: '#059669' },
   statCardAmber: { backgroundColor: '#f59e0b' },
+
   statNumber: {
     fontSize: 34,
     fontWeight: '800',
     color: '#ffffff',
     marginBottom: 6,
   },
+
   statLabel: {
     fontSize: 13,
     color: '#ffffff',
@@ -69,6 +77,7 @@ const styles = StyleSheet.create({
   section: {
     padding: 18,
   },
+
   sectionTitle: {
     fontSize: 22,
     fontWeight: '700',
@@ -81,6 +90,7 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     gap: 14,
   },
+
   actionCard: {
     width: '48%',
     padding: 22,
@@ -92,22 +102,27 @@ const styles = StyleSheet.create({
     shadowRadius: 6,
     elevation: 3,
   },
+
   actionCardGreen: {
     backgroundColor: '#d1fae5',
     borderColor: '#10b981',
   },
+
   actionCardBlue: {
     backgroundColor: '#dbeafe',
     borderColor: '#3b82f6',
   },
+
   actionCardPurple: {
     backgroundColor: '#f3e8ff',
     borderColor: '#a855f7',
   },
+
   actionCardOrange: {
     backgroundColor: '#ffedd5',
     borderColor: '#f97316',
   },
+
   actionText: {
     marginTop: 10,
     fontSize: 15,
@@ -130,6 +145,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 16,
     marginTop: 20,
   },
+
   infoText: {
     fontSize: 15,
     color: '#4b5563',

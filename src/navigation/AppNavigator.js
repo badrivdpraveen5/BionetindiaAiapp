@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from 'react';
 import { Platform } from 'react-native';
 
@@ -8,6 +9,8 @@ import {
 import {
   createNativeStackNavigator,
 } from '@react-navigation/native-stack';
+
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -37,6 +40,27 @@ import AgroBiodiversityScreen from '../screens/AgroBiodiversityScreen';
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
 
+const PRIMARY_COLOR = '#10b981';
+const BACKGROUND_COLOR = '#F5F7F5';
+
+// =====================================================
+// REUSABLE STACK HEADER
+// =====================================================
+
+const greenHeaderOptions = (title) => ({
+  title,
+  headerShown: true,
+  headerTransparent: false,
+  headerStyle: { backgroundColor: PRIMARY_COLOR },
+  headerTintColor: '#ffffff',
+  headerTitleStyle: { fontWeight: 'bold' },
+  headerShadowVisible: false,
+
+  contentStyle: {
+    backgroundColor: BACKGROUND_COLOR,
+    marginTop: Platform.OS === 'ios' ? 110 : 0,
+  },
+});
 
 // =====================================================
 // MAIN TAB NAVIGATOR
@@ -46,189 +70,148 @@ function MainTabs() {
   const { t } = useLanguage();
 
   return (
-    <Tab.Navigator
-      screenOptions={({ route }) => ({
-        tabBarIcon: ({ focused, color, size }) => {
-          let iconName = 'home';
-
-          if (route.name === 'Home') {
-            iconName = focused
-              ? 'home'
-              : 'home-outline';
-          }
-
-          else if (route.name === 'Entries') {
-            iconName = focused
-              ? 'list'
-              : 'list-outline';
-          }
-
-          else if (route.name === 'Add') {
-            iconName = focused
-              ? 'add-circle'
-              : 'add-circle-outline';
-          }
-
-          else if (route.name === 'Map') {
-            iconName = focused
-              ? 'map'
-              : 'map-outline';
-          }
-
-          else if (route.name === 'Profile') {
-            iconName = focused
-              ? 'person'
-              : 'person-outline';
-          }
-
-          return (
-            <Ionicons
-              name={iconName}
-              size={size}
-              color={color}
-            />
-          );
-        },
-
-        // Bottom tab colors
-        tabBarActiveTintColor: '#10b981',
-        tabBarInactiveTintColor: '#6b7280',
-
-        // =================================================
-        // IMPORTANT:
-        // Hide top header ONLY for bottom tab screens
-        // =================================================
-        headerShown: false,
-      })}
+    <SafeAreaView
+      style={{
+        flex: 1,
+        backgroundColor: PRIMARY_COLOR,
+      }}
+      edges={['top']}
     >
+      <Tab.Navigator
+        screenOptions={({ route }) => ({
+          headerShown: false,
 
-      {/* =================================================
-          HOME
-          ================================================= */}
-      <Tab.Screen
-        name="Home"
-        component={HomeScreen}
-        options={{
-          title: t('home.home'),
-        }}
-      />
+          tabBarActiveTintColor: PRIMARY_COLOR,
+          tabBarInactiveTintColor: '#6b7280',
 
-      {/* =================================================
-          ENTRIES
-          ================================================= */}
-      <Tab.Screen
-        name="Entries"
-        component={BiodiversityListScreen}
-        options={{
-          title: t('home.entries'),
-        }}
-      />
+          tabBarIcon: ({ focused, color, size }) => {
+            let iconName = 'home-outline';
 
-      {/* =================================================
-          ADD
-          ================================================= */}
-      <Tab.Screen
-        name="Add"
-        component={BiodiversityFormScreen}
-        options={{
-          title: t('navigation.add'),
+            if (route.name === 'Home') {
+              iconName = focused ? 'home' : 'home-outline';
+            } else if (route.name === 'Entries') {
+              iconName = focused ? 'list' : 'list-outline';
+            } else if (route.name === 'Add') {
+              iconName = focused
+                ? 'add-circle'
+                : 'add-circle-outline';
+            } else if (route.name === 'Map') {
+              iconName = focused ? 'map' : 'map-outline';
+            } else if (route.name === 'Profile') {
+              iconName = focused
+                ? 'person'
+                : 'person-outline';
+            }
 
-          // Hide Add tab on Android
-          tabBarButton:
-            Platform.OS === 'android'
-              ? () => null
-              : undefined,
-        }}
-      />
+            return (
+              <Ionicons
+                name={iconName}
+                size={size}
+                color={color}
+              />
+            );
+          },
 
-      {/* =================================================
-          MAP
-          ================================================= */}
-      <Tab.Screen
-        name="Map"
-        component={MapScreen}
-        options={{
-          title: t('home.viewMap'),
-        }}
-      />
+          // Android: hide Add tab button
+          ...(route.name === 'Add' && Platform.OS === 'android'
+            ? { tabBarButton: () => null }
+            : {}),
+        })}
+      >
+        <Tab.Screen
+          name="Home"
+          component={HomeScreen}
+          options={{
+            title: t('home.home'),
+          }}
+        />
 
-      {/* =================================================
-          PROFILE
-          ================================================= */}
-      <Tab.Screen
-        name="Profile"
-        component={ProfileScreen}
-        options={{
-          title: t('home.profile'),
-        }}
-      />
+        <Tab.Screen
+          name="Entries"
+          component={BiodiversityListScreen}
+          options={{
+            title: t('home.entries'),
+          }}
+        />
 
-    </Tab.Navigator>
+        <Tab.Screen
+          name="Add"
+          component={BiodiversityFormScreen}
+          options={{
+            title: t('navigation.add'),
+          }}
+        />
+
+        <Tab.Screen
+          name="Map"
+          component={MapScreen}
+          options={{
+            title: t('home.viewMap'),
+          }}
+        />
+
+        <Tab.Screen
+          name="Profile"
+          component={ProfileScreen}
+          options={{
+            title: t('home.profile'),
+          }}
+        />
+      </Tab.Navigator>
+    </SafeAreaView>
   );
 }
-
 
 // =====================================================
 // APP NAVIGATOR
 // =====================================================
 
 export default function AppNavigator() {
-
-  /*
-  // Uncomment this temporarily if you want
-  // to reset onboarding.
-
-  useEffect(() => {
-    const reset = async () => {
-      await AsyncStorage.removeItem('introCompleted');
-      console.log('Introduction reset');
-    };
-
-    reset();
-  }, []);
-  */
-
   const { isAuthenticated, loading } = useUser();
-
   const { t } = useLanguage();
 
   const [introCompleted, setIntroCompleted] = useState(null);
-
 
   // =====================================================
   // CHECK INTRODUCTION STATUS
   // =====================================================
 
   useEffect(() => {
-    AsyncStorage.getItem('introCompleted').then(
-      (value) => {
-        console.log(
-          'introCompleted:',
-          value
-        );
+    let mounted = true;
 
-        setIntroCompleted(
-          value === 'true'
-        );
+    const checkIntroduction = async () => {
+      try {
+        const value = await AsyncStorage.getItem('introCompleted');
+
+        if (mounted) {
+          setIntroCompleted(value === 'true');
+        }
+      } catch (error) {
+        console.error('Failed to check introduction:', error);
+
+        if (mounted) {
+          setIntroCompleted(false);
+        }
       }
-    );
+    };
+
+    checkIntroduction();
+
+    return () => {
+      mounted = false;
+    };
   }, []);
 
-
   // =====================================================
-  // WAIT FOR USER + INTRODUCTION
+  // WAIT FOR AUTHENTICATION AND INTRODUCTION
   // =====================================================
 
-  if (
-    loading ||
-    introCompleted === null
-  ) {
+  if (loading || introCompleted === null) {
     return null;
   }
 
-
   // =====================================================
-  // FIRST INSTALLATION → INTRODUCTION
+  // ONBOARDING
   // =====================================================
 
   if (!introCompleted) {
@@ -236,23 +219,10 @@ export default function AppNavigator() {
       <OnBoarding
         onFinish={async () => {
           try {
-            await AsyncStorage.setItem(
-              'introCompleted',
-              'true'
-            );
-
-            console.log(
-              'Introduction completed'
-            );
-
-            setIntroCompleted(true);
+            await AsyncStorage.setItem('introCompleted', 'true');
           } catch (error) {
-            console.error(
-              'Failed to save introduction status:',
-              error
-            );
-
-            // Still allow user to continue
+            console.error('Failed to save introduction:', error);
+          } finally {
             setIntroCompleted(true);
           }
         }}
@@ -260,37 +230,30 @@ export default function AppNavigator() {
     );
   }
 
-
   // =====================================================
-  // MAIN APPLICATION
+  // MAIN STACK
   // =====================================================
 
   return (
-    <Stack.Navigator>
-
-      {/* =================================================
-          AUTHENTICATED USER
-          ================================================= */}
-
+    <Stack.Navigator
+      screenOptions={{
+        headerShown: false,
+        headerTransparent: false,
+        contentStyle: {
+          backgroundColor: BACKGROUND_COLOR,
+        },
+      }}
+    >
       {isAuthenticated ? (
-
         <Stack.Screen
           name="MainApp"
           component={MainTabs}
           options={{
-            // MainTabs controls its own bottom navigation
-            // and its tab headers are hidden above.
             headerShown: false,
           }}
         />
-
       ) : (
-
         <>
-          {/* =================================================
-              LOGIN
-              ================================================= */}
-
           <Stack.Screen
             name="Login"
             component={LoginScreen}
@@ -298,10 +261,6 @@ export default function AppNavigator() {
               headerShown: false,
             }}
           />
-
-          {/* =================================================
-              REGISTER
-              ================================================= */}
 
           <Stack.Screen
             name="RegisterScreen"
@@ -311,189 +270,49 @@ export default function AppNavigator() {
             }}
           />
         </>
-
       )}
-
-
-      {/* =================================================
-          ADD BIODIVERSITY ENTRY
-          HEADER IS KEPT
-          ================================================= */}
 
       <Stack.Screen
         name="AddEntry"
         component={BiodiversityFormScreen}
-        options={{
-          title: t('biodiversityForm.addEntry'),
-
-          headerStyle: {
-            backgroundColor: '#10b981',
-          },
-
-          headerTintColor: '#fff',
-
-          headerTitleStyle: {
-            fontWeight: 'bold',
-          },
-        }}
+        options={greenHeaderOptions(t('biodiversityForm.addEntry'))}
       />
-
-
-      {/* =================================================
-          TRADITIONAL KNOWLEDGE
-          HEADER IS KEPT
-          ================================================= */}
 
       <Stack.Screen
         name="TraditionalKnowledge"
         component={TraditionalKnowledgeScreen}
-        options={{
-          title: t(
-            'traditionalKnowledge.title'
-          ),
-
-          headerStyle: {
-            backgroundColor: '#10b981',
-          },
-
-          headerTintColor: '#fff',
-
-          headerTitleStyle: {
-            fontWeight: 'bold',
-          },
-        }}
+        options={greenHeaderOptions(t('traditionalKnowledge.title'))}
       />
-
-
-      {/* =================================================
-          AGRO BIODIVERSITY
-          HEADER IS KEPT
-          ================================================= */}
 
       <Stack.Screen
         name="AgroBiodiversity"
         component={AgroBiodiversityScreen}
-        options={{
-          title: t(
-            'agroBiodiversity.title'
-          ),
-
-          headerStyle: {
-            backgroundColor: '#10b981',
-          },
-
-          headerTintColor: '#fff',
-
-          headerTitleStyle: {
-            fontWeight: 'bold',
-          },
-        }}
+        options={greenHeaderOptions(t('agroBiodiversity.title'))}
       />
-
-
-      {/* =================================================
-          HELP & SUPPORT
-          HEADER IS KEPT
-          ================================================= */}
 
       <Stack.Screen
         name="HelpSupport"
         component={HelpSupportScreen}
-        options={{
-          title: t(
-            'profile.helpSupport'
-          ),
-
-          headerStyle: {
-            backgroundColor: '#10b981',
-          },
-
-          headerTintColor: '#fff',
-
-          headerTitleStyle: {
-            fontWeight: 'bold',
-          },
-        }}
+        options={greenHeaderOptions(t('profile.helpSupport'))}
       />
-
-
-      {/* =================================================
-          PRIVACY
-          HEADER IS KEPT
-          ================================================= */}
 
       <Stack.Screen
         name="Privacy"
         component={PrivacyScreen}
-        options={{
-          title: t(
-            'profile.privacy'
-          ),
-
-          headerStyle: {
-            backgroundColor: '#10b981',
-          },
-
-          headerTintColor: '#fff',
-
-          headerTitleStyle: {
-            fontWeight: 'bold',
-          },
-        }}
+        options={greenHeaderOptions(t('profile.privacy'))}
       />
-
-
-      {/* =================================================
-          ABOUT
-          HEADER IS KEPT
-          ================================================= */}
 
       <Stack.Screen
         name="About"
         component={AboutScreen}
-        options={{
-          title: t(
-            'profile.about'
-          ),
-
-          headerStyle: {
-            backgroundColor: '#10b981',
-          },
-
-          headerTintColor: '#fff',
-
-          headerTitleStyle: {
-            fontWeight: 'bold',
-          },
-        }}
+        options={greenHeaderOptions(t('profile.about'))}
       />
-
-
-      {/* =================================================
-          DONATION
-          HEADER IS KEPT
-          ================================================= */}
 
       <Stack.Screen
         name="Donation"
         component={DonationScreen}
-        options={{
-          title: t(
-            'profile.donateSupport'
-          ),
-
-          headerStyle: {
-            backgroundColor: '#10b981',
-          },
-
-          headerTintColor: '#fff',
-
-          headerTitleStyle: {
-            fontWeight: 'bold',
-          },
-        }}
+        options={greenHeaderOptions(t('profile.donateSupport'))}
       />
-
     </Stack.Navigator>
   );
 }

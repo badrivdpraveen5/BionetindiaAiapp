@@ -457,10 +457,7 @@ export default function MapScreen() {
 
 
   return (
-    <SafeAreaView
-      style={styles.container}
-      edges={['top', 'bottom']}
-    >
+   <>
 
 
 
@@ -570,14 +567,7 @@ export default function MapScreen() {
       </MapView>
 
 
-      <View
-        style={[
-          styles.searchContainer,
-          {
-            top: insets.top + 8,
-          },
-        ]}
-      >
+      <View style={styles.searchContainer}>
         <View style={styles.searchBox}>
           <Ionicons
             name="search"
@@ -1015,6 +1005,6 @@ export default function MapScreen() {
           </View>
         </View>
       </Modal>
-    </SafeAreaView>
+    </>
   );
 }
