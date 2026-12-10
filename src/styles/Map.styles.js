@@ -29,11 +29,13 @@ const styles = StyleSheet.create({
   },
 
 
-  searchContainer: {
-    position: 'absolute',
-    left: 15,
-    right: 15,
-  },
+ searchContainer: {
+  position: 'absolute',
+  left: 15,
+  right: 15,
+  top: 12,
+  zIndex: 10,
+},
 
   searchBox: {
     flexDirection: 'row',
@@ -82,16 +84,13 @@ const styles = StyleSheet.create({
 
 
   categoryContainer: {
-    position: 'absolute',
-
-    top: 90,
-
-    left: 15,
-
-    right: 0,
-
-    maxHeight: 48,
-  },
+  position: 'absolute',
+  top: 84,
+  left: 15,
+  right: 0,
+  maxHeight: 48,
+  zIndex: 5,
+},
 
   categoryContent: {
     paddingRight: 15,
