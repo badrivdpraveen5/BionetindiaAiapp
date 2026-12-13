@@ -1,306 +1,241 @@
 import { StyleSheet } from 'react-native';
 
 const styles = StyleSheet.create({
-
-  container: {
+  safeArea: {
     flex: 1,
-    backgroundColor: '#F5F7F5',
+    backgroundColor: '#F8FAF9',
   },
-
-  content: {
-    padding: 16,
-    paddingBottom: 24,
-  },
-
-
-  heroCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 18,
-    padding: 18,
-    marginBottom: 16,
-
+  topBar: {
     flexDirection: 'row',
     alignItems: 'center',
-
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 3,
-    },
-    shadowOpacity: 0.06,
-    shadowRadius: 8,
-    elevation: 3,
+    justifyContent: 'space-between',
+    paddingHorizontal: 16,
+    paddingTop: 10,
+    paddingBottom: 12,
+    backgroundColor: '#F8FAF9',
+    borderBottomWidth: 1,
+    borderBottomColor: '#E5E7EB',
   },
-
-  heroIconCircle: {
-    width: 52,
-    height: 52,
-    borderRadius: 26,
-    backgroundColor: '#238B50',
-
-    justifyContent: 'center',
-    alignItems: 'center',
-
-    marginRight: 14,
-  },
-
-  heroTextContainer: {
-    flex: 1,
-  },
-
-  heroTitle: {
-    fontSize: 22,
-    fontWeight: '700',
-    color: '#173B25',
-    marginBottom: 5,
-  },
-
-  heroText: {
-    fontSize: 13,
-    lineHeight: 19,
-    color: '#68736B',
-  },
-
-
-  sectionCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 18,
-    padding: 18,
-    marginBottom: 16,
-
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 3,
-    },
-    shadowOpacity: 0.06,
-    shadowRadius: 8,
-    elevation: 3,
-  },
-
-  sectionHeader: {
+  backButton: {
     flexDirection: 'row',
     alignItems: 'center',
+    minWidth: 72,
   },
-
-  sectionIconCircle: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: '#EAF7EE',
-
-    justifyContent: 'center',
-    alignItems: 'center',
-
-    marginRight: 12,
+  backText: {
+    fontSize: 15,
+    fontWeight: '600',
+    color: '#1B5E20',
+    marginLeft: 2,
   },
-
-  sectionHeaderText: {
-    flex: 1,
-  },
-
-  sectionTitle: {
+  topBarTitle: {
     fontSize: 17,
     fontWeight: '700',
-    color: '#173B25',
-    marginBottom: 3,
+    color: '#111827',
+  },
+  topBarSpacer: {
+    minWidth: 72,
+  },
+  container: {
+    flex: 1,
+    backgroundColor: '#F8FAF9',
+  },
+  content: {
+    paddingHorizontal: 16,
+    paddingTop: 14,
+    paddingBottom: 32,
   },
 
-  sectionSubtitle: {
-    fontSize: 12,
-    lineHeight: 17,
-    color: '#68736B',
+  // Hero Brand Block
+  heroCard: {
+    backgroundColor: '#E8F3EB',
+    borderRadius: 16,
+    paddingVertical: 22,
+    paddingHorizontal: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 14,
+    borderWidth: 1,
+    borderColor: '#D5E8DA',
+  },
+  heroBadge: {
+    width: 58,
+    height: 58,
+    borderRadius: 29,
+    backgroundColor: '#FFFFFF',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 10,
+  },
+  heroTitle: {
+    fontSize: 21,
+    fontWeight: '800',
+    color: '#111827',
+    letterSpacing: -0.2,
+  },
+  heroSubtitle: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: '#4B5563',
+    marginTop: 2,
   },
 
-  divider: {
-    height: 1,
-    backgroundColor: '#EEF2EF',
-    marginVertical: 14,
+  // Overview Text
+  overviewText: {
+    fontSize: 13.5,
+    lineHeight: 20,
+    color: '#374151',
+    marginBottom: 16,
+    paddingHorizontal: 2,
   },
 
-  subDivider: {
-    height: 1,
-    backgroundColor: '#EEF2EF',
-    marginVertical: 18,
+  // Vision & Mission Side-by-Side
+  visionMissionRow: {
+    flexDirection: 'row',
+    gap: 12,
+    marginBottom: 18,
+  },
+  halfCard: {
+    flex: 1,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 14,
+    padding: 14,
+    borderWidth: 1,
+    borderColor: '#E5E7EB',
+  },
+  smallIconCircle: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: '#E8F3EB',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 8,
+  },
+  halfCardTitle: {
+    fontSize: 14.5,
+    fontWeight: '700',
+    color: '#111827',
+    marginBottom: 4,
+  },
+  halfCardBody: {
+    fontSize: 12.5,
+    lineHeight: 18,
+    color: '#6B7280',
   },
 
-  bodyText: {
+  // Section Headings & Cards
+  sectionHeading: {
     fontSize: 14,
-    lineHeight: 21,
-    color: '#37443B',
-    marginBottom: 12,
+    fontWeight: '700',
+    color: '#374151',
+    marginBottom: 8,
+    marginLeft: 2,
+  },
+  sectionCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 14,
+    padding: 14,
+    marginBottom: 18,
+    borderWidth: 1,
+    borderColor: '#E5E7EB',
+  },
+  lastRow: {
+    borderBottomWidth: 0,
+    paddingBottom: 0,
   },
 
-  bodyTextLast: {
-    fontSize: 14,
-    lineHeight: 21,
-    color: '#37443B',
-  },
-
-  missionList: {
-    marginTop: 14,
-  },
-
-  bulletRow: {
+  // How Bio-net Works Steps
+  stepRow: {
     flexDirection: 'row',
     alignItems: 'flex-start',
-    marginBottom: 11,
+    paddingVertical: 10,
+    borderBottomWidth: 1,
+    borderBottomColor: '#F3F4F6',
   },
-
-  bulletDot: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: '#238B50',
-    marginTop: 7,
-    marginRight: 11,
+  stepNumberCircle: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    backgroundColor: '#E8F3EB',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 12,
+    marginTop: 1,
   },
-
-  bulletText: {
+  stepNumberText: {
+    fontSize: 12.5,
+    fontWeight: '700',
+    color: '#1B5E20',
+  },
+  stepContent: {
     flex: 1,
+  },
+  stepTitle: {
     fontSize: 14,
-    lineHeight: 21,
-    color: '#37443B',
+    fontWeight: '700',
+    color: '#111827',
+    marginBottom: 2,
+  },
+  stepDescription: {
+    fontSize: 12.5,
+    lineHeight: 18,
+    color: '#6B7280',
   },
 
-
+  // Capabilities Grid
   capabilityGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'space-between',
     gap: 10,
   },
-
   capabilityItem: {
     width: '48%',
-    minHeight: 86,
-
-    borderRadius: 14,
-    backgroundColor: '#F8FBF8',
-
-    borderWidth: 1,
-    borderColor: '#E1EFE5',
-
+    backgroundColor: '#F8FAF9',
+    borderRadius: 12,
     padding: 12,
-
-    justifyContent: 'center',
-  },
-
-  capabilityIconCircle: {
-    width: 38,
-    height: 38,
-    borderRadius: 19,
-    backgroundColor: '#EAF7EE',
-
-    justifyContent: 'center',
-    alignItems: 'center',
-
-    marginBottom: 8,
-  },
-
-  capabilityText: {
-    fontSize: 13,
-    lineHeight: 18,
-    color: '#238B50',
-    fontWeight: '600',
-  },
-
-
-  contributorsBox: {
-    backgroundColor: '#F8FBF8',
-    borderRadius: 14,
-
-    padding: 14,
-    marginTop: 4,
-
     borderWidth: 1,
-    borderColor: '#E1EFE5',
-  },
-
-  contributorsHeader: {
+    borderColor: '#E5E7EB',
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 8,
   },
-
-  contributorsTitle: {
-    fontSize: 14,
-    fontWeight: '700',
-    color: '#173B25',
-    marginLeft: 8,
-  },
-
-  contributorsText: {
-    fontSize: 13,
-    lineHeight: 20,
-    color: '#68736B',
-  },
-
-  /* =========================
-     VERSION
-  ========================== */
-
-  versionCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 18,
-
-    padding: 20,
-    marginBottom: 16,
-
-    alignItems: 'center',
-
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 3,
-    },
-    shadowOpacity: 0.06,
-    shadowRadius: 8,
-    elevation: 3,
-  },
-
-  versionIconCircle: {
-    width: 50,
-    height: 50,
-    borderRadius: 25,
-    backgroundColor: '#EAF7EE',
-
+  capabilityIconCircle: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: '#E8F3EB',
     justifyContent: 'center',
     alignItems: 'center',
-
-    marginBottom: 10,
+    marginRight: 10,
+  },
+  capabilityText: {
+    flex: 1,
+    fontSize: 12.5,
+    fontWeight: '600',
+    color: '#1F2937',
+    lineHeight: 17,
   },
 
-  versionTitle: {
-    fontSize: 18,
-    fontWeight: '700',
-    color: '#173B25',
+  // Credits & Governance
+  creditsCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 14,
+    padding: 14,
+    borderWidth: 1,
+    borderColor: '#E5E7EB',
+  },
+  creditsLine: {
+    fontSize: 12.5,
+    lineHeight: 19,
+    color: '#4B5563',
     marginBottom: 6,
   },
-
-  versionText: {
-    fontSize: 13,
-    lineHeight: 19,
-    color: '#68736B',
-    textAlign: 'center',
-    marginBottom: 10,
-  },
-
-  versionBadge: {
-    backgroundColor: '#EAF7EE',
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 20,
-  },
-
-  versionNumber: {
+  versionCaption: {
     fontSize: 12,
-    color: '#238B50',
     fontWeight: '700',
-  },
-
-  bottomSpace: {
-    height: 8,
+    color: '#6B7280',
+    marginTop: 4,
   },
 });
+
 export default styles;

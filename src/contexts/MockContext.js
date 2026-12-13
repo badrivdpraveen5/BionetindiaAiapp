@@ -18,6 +18,7 @@ export const translations = {
       settings: 'Settings',
       logout: 'Logout',
       subtitle: "People's Biodiversity Register",
+      profile: 'Profile',
     },
 
     onboarding: {
@@ -92,6 +93,9 @@ export const translations = {
       helpSupport: 'Help & Support',
       about: 'About',
       logoutConfirmation: 'Are you sure you want to logout?',
+      appSettings: 'App Settings',
+      supportAndInfo: 'Support & Info',
+      offlineStorage: 'Offline Storage',
     },
 
     home: {

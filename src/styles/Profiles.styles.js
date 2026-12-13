@@ -1,282 +1,243 @@
 import { StyleSheet } from 'react-native';
 
 const styles = StyleSheet.create({
-
+  safeArea: {
+    flex: 1,
+    backgroundColor: '#F8FAF9',
+  },
+  topBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 18,
+    paddingTop: 10,
+    paddingBottom: 12,
+    backgroundColor: '#F8FAF9',
+    borderBottomWidth: 1,
+    borderBottomColor: '#E5E7EB',
+  },
+  topBarTitle: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: '#111827',
+  },
+  editIconButton: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    backgroundColor: '#E8F3EB',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
   container: {
     flex: 1,
-    backgroundColor: '#F3F4F6', 
+    backgroundColor: '#F8FAF9',
   },
   content: {
-    padding: 18,
-    paddingBottom: 30,
+    paddingHorizontal: 16,
+    paddingTop: 14,
+    paddingBottom: 32,
   },
 
+  // Profile / Guest Card
   profileCard: {
     backgroundColor: '#FFFFFF',
-    borderRadius: 20,
-    padding: 20,
-    marginBottom: 16,
+    borderRadius: 16,
+    padding: 16,
+    marginBottom: 18,
+    borderWidth: 1,
+    borderColor: '#E5E7EB',
+  },
+  profileTopRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.08,
-    shadowRadius: 8,
-    elevation: 4,
   },
   avatarContainer: {
-    width: 64,
-    height: 64,
-    borderRadius: 32,
-    backgroundColor: '#238B50',
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginRight: 16,
-    shadowColor: '#238B50',
-    shadowOpacity: 0.25,
-    shadowRadius: 6,
-    elevation: 3,
-  },
-  userInfo: { flex: 1 },
-  userName: {
-    fontSize: 22,
-    fontWeight: '700',
-    color: '#173B25',
-    marginBottom: 6,
-  },
-  phoneRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 8,
-  },
-  userPhone: {
-    fontSize: 13,
-    color: '#68736B',
-    marginLeft: 6,
-  },
-  roleBadge: {
-    alignSelf: 'flex-start',
-    paddingHorizontal: 12,
-    paddingVertical: 5,
-    borderRadius: 14,
-  },
-  roleText: {
-    fontSize: 11,
-    fontWeight: '700',
-    color: '#FFFFFF',
-    letterSpacing: 0.4,
-  },
-
-  /* =========================
-     LANGUAGE
-  ========================== */
-  languageCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 20,
-    padding: 16,
-    marginBottom: 16,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.06,
-    shadowRadius: 8,
-    elevation: 3,
-  },
-  languageHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  smallIconCircle: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: '#EAF7EE',
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginRight: 12,
-  },
-  languageTitle: {
-    fontSize: 16,
-    fontWeight: '700',
-    color: '#173B25',
-    flex: 1,
-  },
-  selectedLanguage: {
-    fontSize: 13,
-    fontWeight: '600',
-    color: '#238B50',
-  },
-  languageArrow: { marginLeft: 6 },
-  languageDivider: {
-    height: 1,
-    backgroundColor: '#EEF2EF',
-    marginVertical: 12,
-  },
-  languageList: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 10,
-  },
-  languageButton: {
-    height: 38,
-    paddingHorizontal: 14,
-    borderRadius: 12,
-    backgroundColor: '#F5F8F5',
-    borderWidth: 1,
-    borderColor: '#E1EAE3',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  languageButtonActive: {
-    backgroundColor: '#238B50',
-    borderColor: '#238B50',
-  },
-  languageText: {
-    fontSize: 13,
-    fontWeight: '600',
-    color: '#526057',
-  },
-  languageTextActive: { color: '#FFFFFF' },
-
-  settingsCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 20,
-    paddingHorizontal: 16,
-    marginBottom: 16,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.06,
-    shadowRadius: 8,
-    elevation: 3,
-  },
-  settingsHeader: {
-    height: 64,
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  settingsTitle: {
-    fontSize: 17,
-    fontWeight: '700',
-    color: '#173B25',
-  },
-  settingsDivider: {
-    height: 1,
-    backgroundColor: '#EEF2EF',
-  },
-  menuItem: {
-    minHeight: 58,
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderBottomWidth: 1,
-    borderBottomColor: '#EEF2EF',
-  },
-  lastMenuItem: {
-    minHeight: 58,
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  menuIcon: {
-    width: 38,
-    height: 38,
-    borderRadius: 19,
-    backgroundColor: '#EAF7EE',
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginRight: 12,
-  },
-  menuText: {
-    flex: 1,
-    fontSize: 14,
-    fontWeight: '600',
-    color: '#37443B',
-  },
-
-  /* =========================
-     ABOUT APP
-  ========================== */
-  aboutCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 20,
-    padding: 18,
-    marginBottom: 16,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.06,
-    shadowRadius: 8,
-    elevation: 3,
-  },
-  aboutTopRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  aboutIconCircle: {
-    width: 46,
-    height: 46,
-    borderRadius: 23,
-    backgroundColor: '#EAF7EE',
+    width: 52,
+    height: 52,
+    borderRadius: 26,
+    backgroundColor: '#D1D5DB',
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 14,
   },
-  aboutInfo: { flex: 1 },
-  aboutTitle: {
-    fontSize: 17,
+  userInfo: {
+    flex: 1,
+  },
+  userName: {
+    fontSize: 18,
     fontWeight: '700',
-    color: '#173B25',
-    marginBottom: 4,
+    color: '#111827',
   },
-  aboutText: {
+  roleSubtitle: {
     fontSize: 13,
-    lineHeight: 18,
-    color: '#68736B',
+    color: '#6B7280',
+    marginTop: 2,
   },
-  aboutDivider: {
-    height: 1,
-    backgroundColor: '#EEF2EF',
-    marginVertical: 12,
-  },
-  versionRow: {
+  phoneRow: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginTop: 4,
+  },
+  userPhone: {
+    fontSize: 12.5,
+    color: '#4B5563',
+    marginLeft: 5,
+  },
+  guestPromptBox: {
+    marginTop: 14,
+    paddingTop: 14,
+    borderTopWidth: 1,
+    borderTopColor: '#F3F4F6',
+    backgroundColor: '#F4F9F5',
+    borderRadius: 12,
+    padding: 12,
     alignItems: 'center',
   },
-  versionLabel: {
+  guestPromptText: {
     fontSize: 13,
-    color: '#68736B',
-  },
-  versionValue: {
-    fontSize: 13,
-    fontWeight: '700',
-    color: '#238B50',
-  },
-  aboutFooter: {
-    fontSize: 12,
-    lineHeight: 18,
-    color: '#89928C',
+    color: '#374151',
     textAlign: 'center',
-    marginTop: 14,
+    lineHeight: 18,
+    marginBottom: 12,
+  },
+  signInButton: {
+    width: '100%',
+    backgroundColor: '#1B5E20',
+    borderRadius: 10,
+    height: 42,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  signInButtonText: {
+    color: '#FFFFFF',
+    fontSize: 14,
+    fontWeight: '700',
   },
 
-  logoutButton: {
-    height: 54,
-    backgroundColor: '#FFF7F7',
+  // Sections & Grouped Cards
+  sectionHeading: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: '#374151',
+    marginBottom: 8,
+    marginLeft: 2,
+  },
+  cardGroup: {
+    backgroundColor: '#FFFFFF',
     borderRadius: 16,
+    paddingHorizontal: 14,
+    marginBottom: 18,
     borderWidth: 1,
-    borderColor: '#FEE2E2',
+    borderColor: '#E5E7EB',
+  },
+  menuItem: {
+    minHeight: 54,
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderBottomWidth: 1,
+    borderBottomColor: '#F3F4F6',
+    paddingVertical: 6,
+  },
+  lastMenuItem: {
+    minHeight: 54,
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 6,
+  },
+  menuIcon: {
+    width: 34,
+    height: 34,
+    borderRadius: 10,
+    backgroundColor: '#E8F3EB',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 12,
+  },
+  menuTextCol: {
+    flex: 1,
+  },
+  menuText: {
+    flex: 1,
+    fontSize: 14.5,
+    fontWeight: '600',
+    color: '#1F2937',
+  },
+  menuSubtext: {
+    fontSize: 12,
+    color: '#6B7280',
+    marginTop: 1,
+  },
+  menuValueText: {
+    fontSize: 13.5,
+    fontWeight: '600',
+    color: '#6B7280',
+  },
+
+  // Language Expandable Chips
+  languageListWrap: {
+    paddingVertical: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: '#F3F4F6',
+  },
+  languageList: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+  },
+  languageChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 12,
+    paddingVertical: 7,
+    borderRadius: 20,
+    backgroundColor: '#F3F4F6',
+    borderWidth: 1,
+    borderColor: '#E5E7EB',
+  },
+  languageChipActive: {
+    backgroundColor: '#1B5E20',
+    borderColor: '#1B5E20',
+  },
+  languageChipText: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: '#374151',
+  },
+  languageChipTextActive: {
+    color: '#FFFFFF',
+  },
+
+  // Logout Button
+  logoutButton: {
+    height: 48,
+    backgroundColor: '#FEF2F2',
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#FECACA',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: '#DC2626',
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 2,
+    marginBottom: 14,
   },
   logoutText: {
-    fontSize: 15,
+    fontSize: 14.5,
     fontWeight: '700',
     color: '#DC2626',
-    marginLeft: 10,
+    marginLeft: 8,
   },
-  bottomPadding: { height: 12 },
+
+  // Footer
+  footer: {
+    alignItems: 'center',
+    paddingTop: 4,
+  },
+  footerText: {
+    fontSize: 11.5,
+    color: '#9CA3AF',
+    textAlign: 'center',
+    lineHeight: 16,
+  },
 });
 
 export default styles;

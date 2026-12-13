@@ -6,7 +6,10 @@ import {
   TouchableOpacity,
   KeyboardAvoidingView,
   Platform,
+  ScrollView,
+  ActivityIndicator,
   Alert,
+  StatusBar,
 } from 'react-native';
 
 import styles from '../styles/Login.styles';
@@ -17,22 +20,50 @@ import { useUser } from '../contexts/UserContext';
 import { useLanguage } from '../contexts/LanguageContext';
 import { login } from '../services/api';
 
+const COUNTRY_CODES = [
+  { code: '+91', flag: '🇮🇳', label: 'India (+91)' },
+  { code: '+1', flag: '🇺🇸', label: 'US / Canada (+1)' },
+  { code: '+44', flag: '🇬🇧', label: 'UK (+44)' },
+  { code: '+971', flag: '🇦🇪', label: 'UAE (+971)' },
+  { code: '+61', flag: '🇦🇺', label: 'Australia (+61)' },
+  { code: '+65', flag: '🇸🇬', label: 'Singapore (+65)' },
+];
+
 export default function LoginScreen() {
   const navigation = useNavigation();
   const { setUser } = useUser();
   const { t } = useLanguage();
 
+  const [selectedCountry, setSelectedCountry] = useState(COUNTRY_CODES[0]);
   const [phoneNumber, setPhoneNumber] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [focusedField, setFocusedField] = useState(null);
 
+  const handleSelectCountryCode = () => {
+    Alert.alert(
+      t('login.selectCountryCode') || 'Select Country Code',
+      undefined,
+      [
+        ...COUNTRY_CODES.map((item) => ({
+          text: `${item.flag}  ${item.label}`,
+          onPress: () => setSelectedCountry(item),
+        })),
+        {
+          text: t('common.cancel') || 'Cancel',
+          style: 'cancel',
+        },
+      ]
+    );
+  };
 
   const handleLogin = async () => {
-    if (!phoneNumber || !password) {
+    const cleanedPhone = phoneNumber.trim();
+    if (!cleanedPhone || !password) {
       Alert.alert(
-        t('common.error'),
-        t('login.enterPhoneAndPassword')
+        t('common.error') || 'Error',
+        t('login.enterPhoneAndPassword') || 'Please enter phone number and password.'
       );
       return;
     }
@@ -40,22 +71,20 @@ export default function LoginScreen() {
     setLoading(true);
 
     try {
-      const { user } = await login(
-        phoneNumber,
-        password
-      );
-
+      const { user } = await login(cleanedPhone, password, {
+        countryCode: selectedCountry.code,
+        fullPhoneNumber: `${selectedCountry.code}${cleanedPhone}`,
+      });
       await setUser(user);
     } catch (error) {
       Alert.alert(
-        t('login.loginFailed'),
-        t('login.invalidCredentials')
+        t('login.loginFailed') || 'Login Failed',
+        t('login.invalidCredentials') || 'Invalid credentials. Please try again.'
       );
     } finally {
       setLoading(false);
     }
   };
-
 
   const handleGuestLogin = async () => {
     const guestUser = {
@@ -63,185 +92,191 @@ export default function LoginScreen() {
       name: 'Guest User',
       phoneNumber: '',
       role: 'community',
+      isGuest: true,
     };
 
     await setUser(guestUser);
   };
 
+  const handleForgotPassword = () => {
+    Alert.alert(
+      t('login.forgotPassword') || 'Forgot Password',
+      t('login.forgotPasswordInfo') ||
+        'Please contact your local Biodiversity Management Committee (BMC) or support@bionetindia.org to reset your password.'
+    );
+  };
 
   return (
     <KeyboardAvoidingView
-      behavior={
-        Platform.OS === 'ios'
-          ? 'padding'
-          : 'height'
-      }
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       style={styles.container}
     >
-      <View style={styles.content}>
+      <StatusBar barStyle="dark-content" backgroundColor="#F8FAF9" />
 
+      <ScrollView
+        contentContainerStyle={styles.scrollContent}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={styles.mainWrapper}>
+          {/* HEADER / BRANDING */}
+          <View style={styles.header}>
+            <View style={styles.logoContainer}>
+              <Ionicons name="leaf" size={44} color="#1B5E20" />
+            </View>
 
-        <View style={styles.header}>
-
-          <View style={styles.logoContainer}>
-            <Ionicons
-              name="leaf"
-              size={64}
-              color="#10b981"
-            />
+            <Text style={styles.title}>
+              {t('common.appName') || 'Bio-net India'}
+            </Text>
+            <Text style={styles.subtitle}>
+              {t('common.subtitle') || "People's Biodiversity Register"}
+            </Text>
           </View>
 
-          <Text style={styles.title}>
-            {t('common.appName')}
-          </Text>
+          {/* LOGIN FORM */}
+          <View style={styles.form}>
+            {/* PHONE NUMBER */}
+            <View style={styles.fieldGroup}>
+              <Text style={styles.fieldLabel}>
+                {t('login.phoneNumber') || 'Phone Number'}
+              </Text>
+              <View
+                style={[
+                  styles.inputContainer,
+                  focusedField === 'phone' && styles.inputContainerFocused,
+                ]}
+              >
+                <TouchableOpacity
+                  style={styles.countryPrefix}
+                  onPress={handleSelectCountryCode}
+                  activeOpacity={0.7}
+                >
+                  <Text style={styles.flagEmoji}>{selectedCountry.flag}</Text>
+                  <Text style={styles.prefixText}>{selectedCountry.code}</Text>
+                  <Ionicons
+                    name="chevron-down"
+                    size={14}
+                    color="#6B7280"
+                    style={styles.chevronIcon}
+                  />
+                  <View style={styles.prefixDivider} />
+                </TouchableOpacity>
 
-          <Text style={styles.subtitle}>
-            {t('common.subtitle')}
-          </Text>
+                <TextInput
+                  style={styles.input}
+                  placeholder={t('login.phoneNumber') || 'Phone Number'}
+                  value={phoneNumber}
+                  onChangeText={setPhoneNumber}
+                  onFocus={() => setFocusedField('phone')}
+                  onBlur={() => setFocusedField(null)}
+                  keyboardType="phone-pad"
+                  maxLength={15}
+                  autoCapitalize="none"
+                  placeholderTextColor="#9CA3AF"
+                />
+              </View>
+            </View>
 
-        </View>
+            {/* PASSWORD */}
+            <View style={styles.fieldGroup}>
+              <Text style={styles.fieldLabel}>
+                {t('login.password') || 'Password'}
+              </Text>
+              <View
+                style={[
+                  styles.inputContainer,
+                  focusedField === 'password' && styles.inputContainerFocused,
+                ]}
+              >
+                <TextInput
+                  style={styles.input}
+                  placeholder={t('login.password') || 'Password'}
+                  value={password}
+                  onChangeText={setPassword}
+                  onFocus={() => setFocusedField('password')}
+                  onBlur={() => setFocusedField(null)}
+                  secureTextEntry={!showPassword}
+                  placeholderTextColor="#9CA3AF"
+                />
 
-        <View style={styles.form}>
+                <TouchableOpacity
+                  onPress={() => setShowPassword(!showPassword)}
+                  style={styles.eyeIcon}
+                  hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                >
+                  <Ionicons
+                    name={showPassword ? 'eye-off-outline' : 'eye-outline'}
+                    size={20}
+                    color="#6B7280"
+                  />
+                </TouchableOpacity>
+              </View>
+            </View>
 
-          {/* PHONE NUMBER */}
-
-          <View style={styles.inputContainer}>
-
-            <Ionicons
-              name="call"
-              size={20}
-              color="#6b7280"
-              style={styles.inputIcon}
-            />
-
-            <TextInput
-              style={styles.input}
-              placeholder={t('login.phoneNumber')}
-              value={phoneNumber}
-              onChangeText={setPhoneNumber}
-              keyboardType="phone-pad"
-              autoCapitalize="none"
-              placeholderTextColor="#9ca3af"
-            />
-
-          </View>
-
-          {/* PASSWORD */}
-
-          <View style={styles.inputContainer}>
-
-            <Ionicons
-              name="lock-closed"
-              size={20}
-              color="#6b7280"
-              style={styles.inputIcon}
-            />
-
-            <TextInput
-              style={styles.input}
-              placeholder={t('login.password')}
-              value={password}
-              onChangeText={setPassword}
-              secureTextEntry={!showPassword}
-              placeholderTextColor="#9ca3af"
-            />
-
+            {/* FORGOT PASSWORD */}
             <TouchableOpacity
-              onPress={() =>
-                setShowPassword(!showPassword)
-              }
-              style={styles.eyeIcon}
+              style={styles.forgotPassword}
+              onPress={handleForgotPassword}
             >
-              <Ionicons
-                name={
-                  showPassword
-                    ? 'eye-off'
-                    : 'eye'
-                }
-                size={20}
-                color="#6b7280"
-              />
+              <Text style={styles.forgotPasswordText}>
+                {t('login.forgotPassword') || 'Forgot password?'}
+              </Text>
             </TouchableOpacity>
 
+            {/* PRIMARY LOGIN BUTTON */}
+            <TouchableOpacity
+              style={[styles.loginButton, loading && styles.buttonDisabled]}
+              onPress={handleLogin}
+              disabled={loading}
+              activeOpacity={0.85}
+            >
+              {loading ? (
+                <ActivityIndicator color="#FFFFFF" size="small" />
+              ) : (
+                <Text style={styles.loginButtonText}>
+                  {t('common.login') || 'Login'}
+                </Text>
+              )}
+            </TouchableOpacity>
+
+            {/* SECONDARY GUEST BUTTON */}
+            <TouchableOpacity
+              style={styles.guestButton}
+              onPress={handleGuestLogin}
+              activeOpacity={0.8}
+            >
+              <Text style={styles.guestButtonText}>
+                {t('login.continueAsGuest') || 'Continue as Guest'}
+              </Text>
+            </TouchableOpacity>
+
+            <Text style={styles.guestHelperText}>
+              {t('login.guestHint') || 'Browse & explore species locally'}
+            </Text>
+
+            {/* REGISTER LINK */}
+            <View style={styles.registerContainer}>
+              <Text style={styles.registerText}>
+                {t('login.noAccount') || "Don't have an account?"}
+              </Text>
+              <TouchableOpacity
+                onPress={() => navigation.navigate('RegisterScreen')}
+              >
+                <Text style={styles.registerLink}>
+                  {t('common.register') || 'Register'}
+                </Text>
+              </TouchableOpacity>
+            </View>
           </View>
-
-          {/* LOGIN BUTTON */}
-
-          <TouchableOpacity
-            style={[
-              styles.loginButton,
-              loading &&
-                styles.buttonDisabled,
-            ]}
-            onPress={handleLogin}
-            disabled={loading}
-          >
-            <Text style={styles.loginButtonText}>
-              {loading
-                ? t('login.loggingIn')
-                : t('common.login')}
-            </Text>
-          </TouchableOpacity>
-
-          {/* GUEST BUTTON */}
-
-          <TouchableOpacity
-            style={styles.guestButton}
-            onPress={handleGuestLogin}
-          >
-            <Text style={styles.guestButtonText}>
-              {t('login.continueAsGuest')}
-            </Text>
-          </TouchableOpacity>
-
-          {/* FORGOT PASSWORD */}
-
-          {/* 
-          <TouchableOpacity
-            style={styles.forgotPassword}
-          >
-            <Text style={styles.forgotPasswordText}>
-              {t('login.forgotPassword')}
-            </Text>
-          </TouchableOpacity>
-          */}
-
         </View>
 
-
-        <View style={styles.registerContainer}>
-
-          <Text style={styles.registerText}>
-            {t('login.noAccount')}
-          </Text>
-
-          <TouchableOpacity
-            onPress={() =>
-              navigation.navigate(
-                'RegisterScreen'
-              )
-            }
-          >
-            <Text style={styles.registerLink}>
-              {t('common.register')}
-            </Text>
-          </TouchableOpacity>
-
-        </View>
-
+        {/* COMPACT FOOTER */}
         <View style={styles.footer}>
-
           <Text style={styles.footerText}>
-            {t('common.poweredBy')}
+            {t('common.poweredBy')} • {t('common.tcsSupport')}
           </Text>
-
-          <Text style={styles.footerSubtext}>
-            {t('common.tcsSupport')}
-          </Text>
-
         </View>
-
-      </View>
+      </ScrollView>
     </KeyboardAvoidingView>
   );
 }

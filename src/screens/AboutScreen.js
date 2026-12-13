@@ -1,13 +1,26 @@
 import React from 'react';
 import {
-  Image,
   ScrollView,
-  StyleSheet,
+  StatusBar,
   Text,
+  TouchableOpacity,
   View,
+  Platform,
+  SafeAreaView as RNSafeAreaView,
 } from 'react-native';
-import styles from '../styles/About.styles';
+import { useNavigation } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
+import styles from '../styles/About.styles';
+
+let SafeAreaView = RNSafeAreaView;
+let useSafeAreaInsets = () => ({ top: 0, bottom: 0, left: 0, right: 0 });
+try {
+  const safeArea = require('react-native-safe-area-context');
+  if (safeArea?.SafeAreaView) SafeAreaView = safeArea.SafeAreaView;
+  if (safeArea?.useSafeAreaInsets) useSafeAreaInsets = safeArea.useSafeAreaInsets;
+} catch (_) {
+  // Fallback to react-native SafeAreaView if not installed
+}
 
 const contributors = [
   'Rajeev Mishra',
@@ -17,11 +30,22 @@ const contributors = [
   'Rohit Kumar',
 ];
 
-const missionItems = [
-  'Encourage observation and learning from nature',
-  'Support local biodiversity knowledge',
-  'Enable community participation in documentation',
-  "Strengthen People's Biodiversity Register (PBR) efforts",
+const howItWorksSteps = [
+  {
+    number: 1,
+    title: 'Observe & Document',
+    description: 'Capture local plants, animals, birds, and crops',
+  },
+  {
+    number: 2,
+    title: 'Community Verification',
+    description: 'Collaborative validation of observations',
+  },
+  {
+    number: 3,
+    title: 'Register Heritage',
+    description: "Supporting local People's Biodiversity Registers",
+  },
 ];
 
 const capabilities = [
@@ -52,324 +76,139 @@ const capabilities = [
 ];
 
 export default function AboutScreen() {
+  const navigation = useNavigation();
+  const insets = useSafeAreaInsets();
+  const bottomInset = insets.bottom || 0;
+
   return (
-    <ScrollView
-      style={styles.container}
-      contentContainerStyle={styles.content}
-      showsVerticalScrollIndicator={false}
-    >
+    <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
+      <StatusBar
+        barStyle="dark-content"
+        backgroundColor="#F8FAF9"
+        translucent={false}
+      />
 
-      <View style={styles.heroCard}>
+      {/* TOP HEADER BAR */}
+      <View style={styles.topBar}>
+        <TouchableOpacity
+          style={styles.backButton}
+          onPress={() => navigation.goBack()}
+          hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+        >
+          <Ionicons name="chevron-back" size={20} color="#1B5E20" />
+          <Text style={styles.backText}>Profile</Text>
+        </TouchableOpacity>
 
-        <View style={styles.heroIconCircle}>
-          <Ionicons
-            name="leaf-outline"
-            size={27}
-            color="#FFFFFF"
-          />
-        </View>
+        <Text style={styles.topBarTitle}>About Bio-net India</Text>
 
-        <View style={styles.heroTextContainer}>
-          <Text style={styles.heroTitle}>
-            About Bio-net India
-          </Text>
-
-          <Text style={styles.heroText}>
-            Community-driven biodiversity observation and learning.
-          </Text>
-        </View>
-
+        <View style={styles.topBarSpacer} />
       </View>
 
-      <View style={styles.sectionCard}>
-
-        <View style={styles.sectionHeader}>
-          <View style={styles.sectionIconCircle}>
-            <Ionicons
-              name="information-circle-outline"
-              size={21}
-              color="#238B50"
-            />
+      <ScrollView
+        style={styles.container}
+        contentContainerStyle={[
+          styles.content,
+          { paddingBottom: Math.max(32, bottomInset + 24) },
+        ]}
+        showsVerticalScrollIndicator={false}
+      >
+        {/* HERO BRAND BLOCK */}
+        <View style={styles.heroCard}>
+          <View style={styles.heroBadge}>
+            <Ionicons name="leaf" size={32} color="#1B5E20" />
           </View>
-
-          <View style={styles.sectionHeaderText}>
-            <Text style={styles.sectionTitle}>
-              About Bio-net India
-            </Text>
-
-            <Text style={styles.sectionSubtitle}>
-              A community-driven biodiversity platform
-            </Text>
-          </View>
+          <Text style={styles.heroTitle}>Bio-net India</Text>
+          <Text style={styles.heroSubtitle}>
+            People&apos;s Biodiversity Register
+          </Text>
         </View>
 
-        <View style={styles.divider} />
-
-        <Text style={styles.bodyText}>
-          Bio-net India is a community-driven platform for observing
-          and understanding local biodiversity.
+        {/* OVERVIEW DESCRIPTION */}
+        <Text style={styles.overviewText}>
+          A community-driven digital platform for observing, documenting, and
+          understanding local biodiversity across India.
         </Text>
 
-        <Text style={styles.bodyText}>
-          It brings together everyday observations of plants, birds,
-          insects, and landscapes into a shared space for learning
-          and reflection.
-        </Text>
-
-        <Text style={styles.bodyTextLast}>
-          Designed to be simple and accessible, Bio-net India supports
-          people in building a deeper connection with the natural
-          world around them.
-        </Text>
-
-      </View>
-
-      <View style={styles.sectionCard}>
-
-        <View style={styles.sectionHeader}>
-          <View style={styles.sectionIconCircle}>
-            <Ionicons
-              name="eye-outline"
-              size={21}
-              color="#238B50"
-            />
-          </View>
-
-          <View style={styles.sectionHeaderText}>
-            <Text style={styles.sectionTitle}>
-              Our vision
-            </Text>
-
-            <Text style={styles.sectionSubtitle}>
-              Building ecological awareness
-            </Text>
-          </View>
-        </View>
-
-        <View style={styles.divider} />
-
-        <Text style={styles.bodyText}>
-          To nurture a culture of shared ecological awareness rooted
-          in local landscapes and communities.
-        </Text>
-
-        <View style={styles.subDivider} />
-
-        <View style={styles.sectionHeader}>
-          <View style={styles.sectionIconCircle}>
-            <Ionicons
-              name="flag-outline"
-              size={21}
-              color="#238B50"
-            />
-          </View>
-
-          <View style={styles.sectionHeaderText}>
-            <Text style={styles.sectionTitle}>
-              Our mission
-            </Text>
-
-            <Text style={styles.sectionSubtitle}>
-              Supporting communities and biodiversity
-            </Text>
-          </View>
-        </View>
-
-        <View style={styles.missionList}>
-          {missionItems.map((item) => (
-            <View
-              key={item}
-              style={styles.bulletRow}
-            >
-              <View style={styles.bulletDot} />
-
-              <Text style={styles.bulletText}>
-                {item}
-              </Text>
+        {/* SIDE-BY-SIDE VISION & MISSION */}
+        <View style={styles.visionMissionRow}>
+          <View style={styles.halfCard}>
+            <View style={styles.smallIconCircle}>
+              <Ionicons name="eye-outline" size={18} color="#1B5E20" />
             </View>
-          ))}
-        </View>
-
-      </View>
-
-      <View style={styles.sectionCard}>
-
-        <View style={styles.sectionHeader}>
-          <View style={styles.sectionIconCircle}>
-            <Ionicons
-              name="people-outline"
-              size={21}
-              color="#238B50"
-            />
+            <Text style={styles.halfCardTitle}>Our Vision</Text>
+            <Text style={styles.halfCardBody}>
+              Fostering ecological awareness and shared local stewardship.
+            </Text>
           </View>
 
-          <View style={styles.sectionHeaderText}>
-            <Text style={styles.sectionTitle}>
-              How Bio-net works
-            </Text>
-
-            <Text style={styles.sectionSubtitle}>
-              Participation, curiosity and collective learning
+          <View style={styles.halfCard}>
+            <View style={styles.smallIconCircle}>
+              <Ionicons name="flag-outline" size={18} color="#1B5E20" />
+            </View>
+            <Text style={styles.halfCardTitle}>Our Mission</Text>
+            <Text style={styles.halfCardBody}>
+              Empowering communities to document and conserve biodiversity.
             </Text>
           </View>
         </View>
 
-        <View style={styles.divider} />
+        {/* HOW BIO-NET WORKS */}
+        <Text style={styles.sectionHeading}>How Bio-net Works</Text>
 
-        <Text style={styles.bodyText}>
-          Bio-net India is built on participation and curiosity.
-          It encourages people to observe and record nature in
-          everyday life, learn from others in their region, and
-          share local and traditional knowledge.
-        </Text>
-
-        <Text style={styles.bodyTextLast}>
-          The platform values continuity, care, and collective
-          learning over speed or expertise.
-        </Text>
-
-      </View>
-
-      <View style={styles.sectionCard}>
-
-        <View style={styles.sectionHeader}>
-          <View style={styles.sectionIconCircle}>
-            <Ionicons
-              name="apps-outline"
-              size={21}
-              color="#238B50"
-            />
-          </View>
-
-          <View style={styles.sectionHeaderText}>
-            <Text style={styles.sectionTitle}>
-              What the app supports
-            </Text>
-
-            <Text style={styles.sectionSubtitle}>
-              Tools for biodiversity documentation
-            </Text>
-          </View>
-        </View>
-
-        <View style={styles.divider} />
-
-        <View style={styles.capabilityGrid}>
-          {capabilities.map((item) => (
-            <View
-              key={item.label}
-              style={styles.capabilityItem}
-            >
-              <View style={styles.capabilityIconCircle}>
-                <Ionicons
-                  name={item.icon}
-                  size={21}
-                  color="#238B50"
-                />
+        <View style={styles.sectionCard}>
+          {howItWorksSteps.map((step, index) => {
+            const isLast = index === howItWorksSteps.length - 1;
+            return (
+              <View
+                key={step.number}
+                style={[styles.stepRow, isLast && styles.lastRow]}
+              >
+                <View style={styles.stepNumberCircle}>
+                  <Text style={styles.stepNumberText}>{step.number}</Text>
+                </View>
+                <View style={styles.stepContent}>
+                  <Text style={styles.stepTitle}>{step.title}</Text>
+                  <Text style={styles.stepDescription}>{step.description}</Text>
+                </View>
               </View>
-
-              <Text style={styles.capabilityText}>
-                {item.label}
-              </Text>
-            </View>
-          ))}
+            );
+          })}
         </View>
 
-      </View>
+        {/* WHAT THE APP SUPPORTS */}
+        <Text style={styles.sectionHeading}>What the App Supports</Text>
 
-      <View style={styles.sectionCard}>
-
-        <View style={styles.sectionHeader}>
-          <View style={styles.sectionIconCircle}>
-            <Ionicons
-              name="heart-outline"
-              size={21}
-              color="#238B50"
-            />
-          </View>
-
-          <View style={styles.sectionHeaderText}>
-            <Text style={styles.sectionTitle}>
-              Community & support
-            </Text>
-
-            <Text style={styles.sectionSubtitle}>
-              People working together for biodiversity
-            </Text>
+        <View style={styles.sectionCard}>
+          <View style={styles.capabilityGrid}>
+            {capabilities.map((item) => (
+              <View key={item.label} style={styles.capabilityItem}>
+                <View style={styles.capabilityIconCircle}>
+                  <Ionicons name={item.icon} size={17} color="#1B5E20" />
+                </View>
+                <Text style={styles.capabilityText} numberOfLines={2}>
+                  {item.label}
+                </Text>
+              </View>
+            ))}
           </View>
         </View>
 
-        <View style={styles.divider} />
+        {/* CREDITS & GOVERNANCE */}
+        <Text style={styles.sectionHeading}>Credits & Governance</Text>
 
-        <Text style={styles.bodyText}>
-          Bio-net India is initiated and facilitated by the SARA
-          Centre, a community-led initiative working on ecology,
-          culture, and sustainability.
-        </Text>
-
-        <Text style={styles.bodyText}>
-          The platform is developed with support from the TCS
-          ProEngage Volunteers Program.
-        </Text>
-
-        <Text style={styles.bodyTextLast}>
-          It is shaped by educators, researchers, students, nature
-          practitioners, and community members working together
-          to strengthen ecological awareness.
-        </Text>
-
-        <View style={styles.contributorsBox}>
-
-          <View style={styles.contributorsHeader}>
-            <Ionicons
-              name="people-circle-outline"
-              size={21}
-              color="#238B50"
-            />
-
-            <Text style={styles.contributorsTitle}>
-              Contributors
-            </Text>
-          </View>
-
-          <Text style={styles.contributorsText}>
-            {contributors.join(', ')}
+        <View style={styles.creditsCard}>
+          <Text style={styles.creditsLine}>
+            Supported by SARA Centre and TCS ProEngage Volunteers Program.
           </Text>
-
-        </View>
-
-      </View>
-
-      <View style={styles.versionCard}>
-
-        <View style={styles.versionIconCircle}>
-          <Ionicons
-            name="leaf-outline"
-            size={24}
-            color="#238B50"
-          />
-        </View>
-
-        <Text style={styles.versionTitle}>
-          Bio-net India
-        </Text>
-
-        <Text style={styles.versionText}>
-          People's Biodiversity Register under Biological
-          Diversity Act 2002
-        </Text>
-
-        <View style={styles.versionBadge}>
-          <Text style={styles.versionNumber}>
-            Version 1.0.0
+          <Text style={styles.creditsLine}>
+            Contributors: {contributors.join(', ')}.
           </Text>
+          <Text style={styles.creditsLine}>
+            Governed under the Biological Diversity Act, 2002.
+          </Text>
+          <Text style={styles.versionCaption}>Version 1.0.0</Text>
         </View>
-
-      </View>
-
-      <View style={styles.bottomSpace} />
-
-    </ScrollView>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
-

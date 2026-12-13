@@ -1,193 +1,288 @@
 import { StyleSheet } from 'react-native';
 
 const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+    backgroundColor: '#F8FAF9',
+  },
   container: {
     flex: 1,
-    backgroundColor: '#f0fdf4', 
+    backgroundColor: '#F8FAF9',
   },
-
-  scroll: {
-    padding: 24,
-    paddingBottom: 40,
-  },
-
-  header: {
+  topBar: {
+    flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 30,
-    marginBottom: 40,
+    justifyContent: 'space-between',
+    paddingHorizontal: 16,
+    paddingTop: 10,
+    paddingBottom: 12,
+    backgroundColor: '#F8FAF9',
+    borderBottomWidth: 1,
+    borderBottomColor: '#E5E7EB',
   },
-
-  logoContainer: {
-    width: 120,
-    height: 120,
-    borderRadius: 60,
-    backgroundColor: '#ecfdf5',
-    justifyContent: 'center',
+  backButton: {
+    flexDirection: 'row',
     alignItems: 'center',
-    shadowColor: '#10b981',
-    shadowOpacity: 0.25,
-    shadowRadius: 10,
-    elevation: 6,
-    marginBottom: 20,
+    minWidth: 64,
   },
-
-  logo: {
-    width: 80,
-    height: 80,
-    resizeMode: 'contain',
-  },
-
-  title: {
-    fontSize: 32,
-    fontWeight: '800',
-    color: '#065f46',
-    marginBottom: 8,
-    letterSpacing: 0.5,
-  },
-
-  subtitle: {
+  backText: {
     fontSize: 15,
-    color: '#6b7280',
-    textAlign: 'center',
-    lineHeight: 20,
+    fontWeight: '600',
+    color: '#1B5E20',
+    marginLeft: 2,
   },
-
-  form: {
-    backgroundColor: '#ffffff',
-    borderRadius: 20,
-    padding: 24,
-    shadowColor: '#000',
-    shadowOpacity: 0.08,
-    shadowRadius: 12,
-    elevation: 4,
+  topBarTitle: {
+    fontSize: 17,
+    fontWeight: '700',
+    color: '#111827',
+  },
+  topBarSpacer: {
+    minWidth: 64,
+  },
+  scrollContent: {
+    paddingHorizontal: 20,
+    paddingTop: 18,
+    paddingBottom: 36,
+  },
+  sectionHeaderRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
     marginTop: 10,
-    marginBottom: 28,
+    marginBottom: 12,
   },
-
+  sectionHeader: {
+    fontSize: 15,
+    fontWeight: '700',
+    color: '#111827',
+    marginBottom: 12,
+  },
+  detectGpsChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#E8F3EB',
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: 20,
+    marginBottom: 10,
+  },
+  detectGpsText: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: '#1B5E20',
+    marginLeft: 4,
+  },
+  fieldGroup: {
+    marginBottom: 13,
+  },
+  fieldLabel: {
+    fontSize: 12.5,
+    fontWeight: '600',
+    color: '#374151',
+    marginBottom: 5,
+  },
   inputContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#f9fafb',
+    backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: '#e5e7eb',
-    borderRadius: 14,
-    paddingHorizontal: 14,
-    marginBottom: 18,
+    borderColor: '#D1D5DB',
+    borderRadius: 11,
+    paddingHorizontal: 12,
+    height: 46,
   },
-
-  inputFocused: {
-    borderColor: '#10b981',
-    shadowColor: '#10b981',
-    shadowOpacity: 0.3,
-    shadowRadius: 6,
-    elevation: 3,
+  inputContainerFocused: {
+    borderColor: '#1B5E20',
+    borderWidth: 1.5,
   },
-
-  icon: {
-    marginRight: 10,
-    color: '#10b981',
-  },
-
-  input: {
-    flex: 1,
-    height: 54,
-    fontSize: 16,
-    color: '#111827',
-  },
-
-  dropdownContainer: {
+  phonePrefix: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#f9fafb',
+    marginRight: 10,
+  },
+  prefixText: {
+    fontSize: 14.5,
+    fontWeight: '600',
+    color: '#111827',
+  },
+  prefixDivider: {
+    width: 1,
+    height: 18,
+    backgroundColor: '#E5E7EB',
+    marginLeft: 10,
+  },
+  input: {
+    flex: 1,
+    height: '100%',
+    fontSize: 14.5,
+    color: '#111827',
+  },
+  eyeButton: {
+    paddingLeft: 8,
+  },
+  pickerContainer: {
+    backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: '#e5e7eb',
-    borderRadius: 14,
-    paddingHorizontal: 10,
+    borderColor: '#D1D5DB',
+    borderRadius: 11,
+    height: 48,
+    justifyContent: 'center',
+    overflow: 'hidden',
+  },
+  picker: {
+    width: '100%',
+    height: 50,
+    color: '#111827',
+  },
+  selectButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#D1D5DB',
+    borderRadius: 11,
+    paddingHorizontal: 12,
+    height: 46,
+  },
+  selectButtonText: {
+    fontSize: 14.5,
+    color: '#111827',
+  },
+  placeholderText: {
+    color: '#9CA3AF',
+  },
+  termsRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 6,
     marginBottom: 18,
   },
-
-  dropdownIcon: {
-    marginRight: 10,
-    color: '#10b981',
-  },
-
-  picker: {
-    flex: 1,
-    height: 55,
-  },
-
-locationButton: {
-  height: 52,
-  borderRadius: 16,
-  backgroundColor: '#ecfdf5',   
-  borderWidth: 1,
-  borderColor: '#10b981',
-  justifyContent: 'center',
-  alignItems: 'center',
-  flexDirection: 'row',
-  marginBottom: 20,
-  shadowColor: '#10b981',
-  shadowOpacity: 0.15,
-  shadowRadius: 4,
-  elevation: 2,
-  paddingHorizontal: 12,        
-},
-
-locationText: {
-  color: '#065f46',
-  marginLeft: 8,
-  fontWeight: '600',
-  fontSize: 16,
-},
-
-
-
-  registerButton: {
-    backgroundColor: '#10b981',
-    height: 56,
-    borderRadius: 16,
+  checkbox: {
+    width: 18,
+    height: 18,
+    borderRadius: 4,
+    borderWidth: 1.5,
+    borderColor: '#9CA3AF',
+    backgroundColor: '#FFFFFF',
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: 12,
-    shadowColor: '#10b981',
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-    elevation: 4,
+    marginRight: 9,
   },
-
+  checkboxChecked: {
+    backgroundColor: '#1B5E20',
+    borderColor: '#1B5E20',
+  },
+  termsText: {
+    flex: 1,
+    fontSize: 12.5,
+    color: '#4B5563',
+    lineHeight: 18,
+  },
+  termsLink: {
+    color: '#1B5E20',
+    fontWeight: '600',
+  },
+  registerButton: {
+    backgroundColor: '#1B5E20',
+    height: 50,
+    borderRadius: 12,
+    justifyContent: 'center',
+    alignItems: 'center',
+    shadowColor: '#1B5E20',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.16,
+    shadowRadius: 6,
+    elevation: 2,
+  },
+  buttonDisabled: {
+    backgroundColor: '#9CA3AF',
+    shadowOpacity: 0,
+    elevation: 0,
+  },
   buttonText: {
-    color: '#ffffff',
-    fontSize: 18,
+    color: '#FFFFFF',
+    fontSize: 16,
     fontWeight: '700',
-    letterSpacing: 0.3,
+    letterSpacing: 0.2,
   },
-
   bottomContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
-    marginTop: 28,
+    alignItems: 'center',
+    marginTop: 18,
   },
-
   bottomText: {
-    color: '#6b7280',
-    fontSize: 15,
+    color: '#6B7280',
+    fontSize: 13.5,
   },
-
   loginText: {
-    color: '#10b981',
+    color: '#1B5E20',
     fontWeight: '700',
-    marginLeft: 6,
-    fontSize: 15,
+    marginLeft: 5,
+    fontSize: 13.5,
   },
-
-  errorText: {
-    color: '#ef4444',
-    fontSize: 14,
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.45)',
+    justifyContent: 'flex-end',
+  },
+  modalCard: {
+    backgroundColor: '#FFFFFF',
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
+    paddingHorizontal: 20,
+    paddingTop: 16,
+    paddingBottom: 28,
+    maxHeight: '75%',
+  },
+  modalHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
     marginBottom: 12,
-    textAlign: 'center',
-    fontWeight: '500',
   },
-
+  modalTitle: {
+    fontSize: 17,
+    fontWeight: '700',
+    color: '#111827',
+  },
+  modalSearchBox: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#F3F4F6',
+    borderRadius: 10,
+    paddingHorizontal: 12,
+    height: 42,
+    marginBottom: 10,
+  },
+  modalSearchInput: {
+    flex: 1,
+    marginLeft: 8,
+    fontSize: 14.5,
+    color: '#111827',
+  },
+  stateOptionRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingVertical: 13,
+    paddingHorizontal: 10,
+    borderBottomWidth: 1,
+    borderBottomColor: '#F3F4F6',
+  },
+  stateOptionSelected: {
+    backgroundColor: '#E8F3EB',
+    borderRadius: 8,
+  },
+  stateOptionText: {
+    fontSize: 15,
+    color: '#1F2937',
+  },
+  stateOptionTextSelected: {
+    fontWeight: '700',
+    color: '#1B5E20',
+  },
 });
 
 export default styles;

@@ -1,156 +1,205 @@
-
 import { StyleSheet } from 'react-native';
 
 const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+    backgroundColor: '#1B5E20',
+  },
   container: {
     flex: 1,
-    backgroundColor: '#f3f4f6',
+    backgroundColor: '#F8FAF9',
   },
-
-  header: {
-    backgroundColor: '#10b981',
-    padding: 26,
-    paddingTop: 26, // Removed extra iOS top padding
-    shadowColor: '#000',
-    shadowOpacity: 0.15,
-    shadowRadius: 6,
-    elevation: 4,
+  scrollContent: {
+    paddingHorizontal: 16,
+    paddingTop: 10,
+    paddingBottom: 24,
   },
-
-  title: {
-    fontSize: 30,
-    fontWeight: '800',
-    color: '#ffffff',
-    marginBottom: 6,
-    letterSpacing: 0.5,
-  },
-
-  subtitle: {
-    fontSize: 15,
-    color: '#d1fae5',
-    marginBottom: 14,
-  },
-
-  welcomeText: {
-    fontSize: 16,
-    color: '#ffffff',
-    fontWeight: '600',
-  },
-
-  statsContainer: {
-    flexDirection: 'row',
-    paddingHorizontal: 18,
-    paddingTop: 18,
-    gap: 14,
-  },
-
-  statCard: {
-    flex: 1,
-    padding: 22,
+  headerCard: {
+    backgroundColor: '#FFFFFF',
     borderRadius: 16,
-    alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 6,
-    elevation: 4,
-  },
-
-  statCardBlue: { backgroundColor: '#3b82f6' },
-  statCardGreen: { backgroundColor: '#10b981' },
-  statCardEmerald: { backgroundColor: '#059669' },
-  statCardAmber: { backgroundColor: '#f59e0b' },
-
-  statNumber: {
-    fontSize: 34,
-    fontWeight: '800',
-    color: '#ffffff',
-    marginBottom: 6,
-  },
-
-  statLabel: {
-    fontSize: 13,
-    color: '#ffffff',
-    opacity: 0.9,
-  },
-
-  section: {
-    padding: 18,
-  },
-
-  sectionTitle: {
-    fontSize: 22,
-    fontWeight: '700',
-    color: '#1f2937',
+    padding: 16,
+    borderWidth: 1,
+    borderColor: '#E5E7EB',
     marginBottom: 14,
   },
-
+  headerTopRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  brandBadge: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: '#E8F3EB',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 12,
+  },
+  headerTextContainer: {
+    flex: 1,
+  },
+  appTitle: {
+    fontSize: 18,
+    fontWeight: '800',
+    color: '#111827',
+    letterSpacing: -0.2,
+  },
+  welcomeSubtitle: {
+    fontSize: 13.5,
+    color: '#4B5563',
+    marginTop: 2,
+  },
+  signInPill: {
+    backgroundColor: '#1B5E20',
+    paddingHorizontal: 14,
+    paddingVertical: 7,
+    borderRadius: 20,
+    marginLeft: 8,
+  },
+  signInPillText: {
+    color: '#FFFFFF',
+    fontSize: 12.5,
+    fontWeight: '700',
+  },
+  rolePill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'flex-start',
+    backgroundColor: '#F3F7F4',
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: 20,
+    marginTop: 12,
+  },
+  rolePillText: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: '#1B5E20',
+    marginLeft: 5,
+  },
+  statsGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    marginBottom: 6,
+  },
+  statCard: {
+    width: '48.2%',
+    backgroundColor: '#FFFFFF',
+    borderRadius: 14,
+    padding: 14,
+    marginBottom: 12,
+    borderWidth: 1,
+    borderColor: '#E5E7EB',
+  },
+  statCardHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 10,
+  },
+  statLabel: {
+    flex: 1,
+    fontSize: 13,
+    fontWeight: '600',
+    color: '#4B5563',
+    marginRight: 6,
+  },
+  statIconWrap: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  statNumber: {
+    fontSize: 26,
+    fontWeight: '800',
+    letterSpacing: -0.5,
+  },
+  section: {
+    marginTop: 6,
+    marginBottom: 12,
+  },
+  sectionTitle: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: '#111827',
+    marginBottom: 10,
+  },
   actionsGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 14,
+    justifyContent: 'space-between',
   },
-
   actionCard: {
-    width: '48%',
-    padding: 22,
+    width: '48.2%',
     borderRadius: 14,
+    paddingVertical: 18,
+    paddingHorizontal: 12,
     alignItems: 'center',
-    borderWidth: 2,
-    shadowColor: '#000',
-    shadowOpacity: 0.08,
-    shadowRadius: 6,
-    elevation: 3,
+    justifyContent: 'center',
+    marginBottom: 12,
+    borderWidth: 1,
   },
-
   actionCardGreen: {
-    backgroundColor: '#d1fae5',
-    borderColor: '#10b981',
+    backgroundColor: '#EDF7F0',
+    borderColor: '#C8E6C9',
   },
-
   actionCardBlue: {
-    backgroundColor: '#dbeafe',
-    borderColor: '#3b82f6',
+    backgroundColor: '#EFF6FF',
+    borderColor: '#BFDBFE',
   },
-
-  actionCardPurple: {
-    backgroundColor: '#f3e8ff',
-    borderColor: '#a855f7',
+  actionCardAmber: {
+    backgroundColor: '#FFFBEB',
+    borderColor: '#FDE68A',
   },
-
-  actionCardOrange: {
-    backgroundColor: '#ffedd5',
-    borderColor: '#f97316',
+  actionCardEmerald: {
+    backgroundColor: '#ECFDF5',
+    borderColor: '#A7F3D0',
   },
-
-  actionText: {
-    marginTop: 10,
-    fontSize: 15,
-    fontWeight: '600',
-    color: '#1f2937',
-    textAlign: 'center',
-  },
-
-  infoCard: {
-    backgroundColor: '#ffffff',
-    padding: 18,
-    borderRadius: 14,
-    borderLeftWidth: 4,
-    borderLeftColor: '#10b981',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 6,
-    elevation: 3,
-    marginHorizontal: 16,
-    marginTop: 20,
-  },
-
-  infoText: {
-    fontSize: 15,
-    color: '#4b5563',
-    lineHeight: 22,
+  actionIconCircleGreen: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: '#DCEEE1',
+    justifyContent: 'center',
+    alignItems: 'center',
     marginBottom: 10,
+  },
+  actionIconCircleBlue: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: '#DBEAFE',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 10,
+  },
+  actionIconCircleAmber: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: '#FEF3C7',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 10,
+  },
+  actionIconCircleEmerald: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: '#D1FAE5',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 10,
+  },
+  actionText: {
+    fontSize: 13.5,
+    fontWeight: '700',
+    color: '#1F2937',
+    textAlign: 'center',
+    lineHeight: 18,
   },
 });
 

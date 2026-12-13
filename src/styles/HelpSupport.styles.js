@@ -1,282 +1,238 @@
-import { StyleSheet,Platform } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 const styles = StyleSheet.create({
-  container: {
+  safeArea: {
     flex: 1,
-    backgroundColor: '#F5F7F5',
+    backgroundColor: '#F8FAF9',
   },
-
-  content: {
-    padding: 16,
-    paddingBottom: 24,
-  },
-
-
-  heroCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 18,
-    padding: 18,
-    marginBottom: 16,
-
+  topBar: {
     flexDirection: 'row',
     alignItems: 'center',
-
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 3,
-    },
-    shadowOpacity: 0.06,
-    shadowRadius: 8,
-    elevation: 3,
+    justifyContent: 'space-between',
+    paddingHorizontal: 16,
+    paddingTop: 10,
+    paddingBottom: 12,
+    backgroundColor: '#F8FAF9',
+    borderBottomWidth: 1,
+    borderBottomColor: '#E5E7EB',
   },
-
-  heroIconCircle: {
-    width: 52,
-    height: 52,
-    borderRadius: 26,
-    backgroundColor: '#238B50',
-    justifyContent: 'center',
+  backButton: {
+    flexDirection: 'row',
     alignItems: 'center',
-    marginRight: 14,
+    minWidth: 72,
   },
-
-  heroTextContainer: {
-    flex: 1,
+  backText: {
+    fontSize: 15,
+    fontWeight: '600',
+    color: '#1B5E20',
+    marginLeft: 2,
   },
-
-  heroTitle: {
-    fontSize: 22,
+  topBarTitle: {
+    fontSize: 17,
     fontWeight: '700',
-    color: '#173B25',
-    marginBottom: 5,
+    color: '#111827',
+  },
+  topBarSpacer: {
+    minWidth: 72,
+  },
+  container: {
+    flex: 1,
+    backgroundColor: '#F8FAF9',
+  },
+  content: {
+    paddingHorizontal: 16,
+    paddingTop: 14,
+    paddingBottom: 32,
   },
 
+  // Intro Banner
+  heroCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 14,
+    padding: 16,
+    marginBottom: 14,
+    borderWidth: 1,
+    borderColor: '#E5E7EB',
+  },
+  heroTitle: {
+    fontSize: 17,
+    fontWeight: '700',
+    color: '#111827',
+    marginBottom: 4,
+  },
   heroText: {
-    fontSize: 13,
+    fontSize: 13.5,
     lineHeight: 19,
-    color: '#68736B',
+    color: '#6B7280',
   },
 
+  // Action Cards
   actionRow: {
     flexDirection: 'row',
     gap: 12,
-    marginBottom: 16,
+    marginBottom: 18,
   },
-
   actionButton: {
     flex: 1,
-    minHeight: 88,
     backgroundColor: '#FFFFFF',
-    borderRadius: 18,
-    padding: 14,
+    borderRadius: 14,
+    paddingVertical: 14,
+    paddingHorizontal: 12,
     alignItems: 'center',
     justifyContent: 'center',
-
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.05,
-    shadowRadius: 6,
-    elevation: 2,
+    borderWidth: 1,
+    borderColor: '#E5E7EB',
   },
-
   actionIconCircle: {
-    width: 42,
-    height: 42,
-    borderRadius: 21,
-    backgroundColor: '#EAF7EE',
+    width: 38,
+    height: 38,
+    borderRadius: 19,
+    backgroundColor: '#E8F3EB',
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: 7,
+    marginBottom: 8,
   },
-
   actionText: {
-    fontSize: 13,
-    fontWeight: '600',
-    color: '#238B50',
+    fontSize: 13.5,
+    fontWeight: '700',
+    color: '#111827',
+    marginBottom: 2,
+  },
+  actionSubtext: {
+    fontSize: 11.5,
+    color: '#6B7280',
   },
 
+  // Section Headings & Cards
+  sectionHeading: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: '#374151',
+    marginBottom: 8,
+    marginLeft: 2,
+  },
   sectionCard: {
     backgroundColor: '#FFFFFF',
-    borderRadius: 18,
-    padding: 18,
-    marginBottom: 16,
-
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 3,
-    },
-    shadowOpacity: 0.06,
-    shadowRadius: 8,
-    elevation: 3,
-  },
-
-  sectionHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-
-  sectionIconCircle: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: '#EAF7EE',
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginRight: 12,
-  },
-
-  sectionHeaderText: {
-    flex: 1,
-  },
-
-  sectionTitle: {
-    fontSize: 17,
-    fontWeight: '700',
-    color: '#173B25',
-    marginBottom: 3,
-  },
-
-  sectionSubtitle: {
-    fontSize: 12,
-    lineHeight: 17,
-    color: '#68736B',
-  },
-
-  divider: {
-    height: 1,
-    backgroundColor: '#EEF2EF',
-    marginVertical: 14,
-  },
-
-
-  stepItem: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    paddingVertical: 9,
-  },
-
-  lastItem: {
-    paddingBottom: 0,
-  },
-
-  stepNumber: {
-    width: 28,
-    height: 28,
     borderRadius: 14,
-    backgroundColor: '#EAF7EE',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginRight: 12,
+    paddingHorizontal: 14,
+    marginBottom: 18,
+    borderWidth: 1,
+    borderColor: '#E5E7EB',
+  },
+  lastBlock: {
+    borderBottomWidth: 0,
   },
 
-  stepNumberText: {
-    color: '#238B50',
-    fontSize: 13,
-    fontWeight: '700',
-  },
-
-  stepText: {
-    flex: 1,
-    fontSize: 14,
-    lineHeight: 21,
-    color: '#37443B',
-    paddingTop: 2,
-  },
-
-  issueItem: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    paddingVertical: 11,
+  // How to Use Steps
+  stepBlock: {
     borderBottomWidth: 1,
-    borderBottomColor: '#EEF2EF',
+    borderBottomColor: '#F3F4F6',
+    paddingVertical: 12,
   },
-
-  issueIconCircle: {
-    width: 42,
-    height: 42,
-    borderRadius: 21,
-    backgroundColor: '#EAF7EE',
-    justifyContent: 'center',
+  stepRow: {
+    flexDirection: 'row',
     alignItems: 'center',
-    marginRight: 12,
   },
-
-  issueContent: {
-    flex: 1,
-    paddingTop: 1,
+  stepNumber: {
+    width: 22,
+    height: 22,
+    borderRadius: 11,
+    backgroundColor: '#E8F3EB',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 10,
   },
-
-  issueTitle: {
-    fontSize: 14,
+  stepNumberText: {
+    color: '#1B5E20',
+    fontSize: 12,
     fontWeight: '700',
-    color: '#173B25',
-    marginBottom: 4,
   },
-
-  issueText: {
+  stepTitle: {
+    flex: 1,
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#1F2937',
+    marginRight: 8,
+  },
+  stepDetailText: {
     fontSize: 13,
     lineHeight: 19,
-    color: '#68736B',
+    color: '#6B7280',
+    marginTop: 8,
+    paddingLeft: 32,
   },
 
-
-  bodyText: {
-    fontSize: 14,
-    lineHeight: 21,
-    color: '#37443B',
+  // Common Problems
+  issueBlock: {
+    borderBottomWidth: 1,
+    borderBottomColor: '#F3F4F6',
+    paddingVertical: 12,
   },
-
-  supportCard: {
-    backgroundColor: '#238B50',
-    borderRadius: 18,
-    padding: 18,
+  issueRow: {
     flexDirection: 'row',
     alignItems: 'center',
-
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 3,
-    },
-    shadowOpacity: 0.08,
-    shadowRadius: 8,
-    elevation: 3,
+  },
+  issueLeadingIcon: {
+    marginRight: 10,
+  },
+  issueTitle: {
+    flex: 1,
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#1F2937',
+    marginRight: 8,
+  },
+  issueDetailText: {
+    fontSize: 13,
+    lineHeight: 19,
+    color: '#6B7280',
+    marginTop: 8,
+    paddingLeft: 28,
   },
 
+  // Info & Support Banner
+  infoCardTitle: {
+    fontSize: 14.5,
+    fontWeight: '700',
+    color: '#111827',
+    paddingTop: 14,
+    marginBottom: 6,
+  },
+  bodyText: {
+    fontSize: 13.5,
+    lineHeight: 20,
+    color: '#4B5563',
+    paddingBottom: 14,
+  },
+  supportBanner: {
+    backgroundColor: '#1B5E20',
+    borderRadius: 14,
+    padding: 14,
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
   supportIconCircle: {
-    width: 50,
-    height: 50,
-    borderRadius: 25,
+    width: 38,
+    height: 38,
+    borderRadius: 19,
     backgroundColor: 'rgba(255,255,255,0.18)',
     justifyContent: 'center',
     alignItems: 'center',
-    marginRight: 14,
+    marginRight: 12,
   },
-
-  supportContent: {
+  supportTextWrap: {
     flex: 1,
   },
-
   supportTitle: {
-    fontSize: 18,
+    fontSize: 15,
     fontWeight: '700',
     color: '#FFFFFF',
-    marginBottom: 5,
   },
-
-  supportText: {
-    fontSize: 13,
-    lineHeight: 19,
-    color: '#EAF7EE',
-  },
-
-  bottomSpace: {
-    height: 8,
+  supportSubtext: {
+    fontSize: 12.5,
+    color: '#DCFCE7',
+    marginTop: 2,
   },
 });
+
 export default styles;
